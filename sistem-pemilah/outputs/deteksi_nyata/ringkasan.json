@@ -1,0 +1,251 @@
+{
+  "n_deteksi": 111,
+  "n_sesi": 4,
+  "reject_rate": 0.5765765765765766,
+  "mean_bin_conf": 0.5737498198198198,
+  "distribusi_prediksi": {
+    "Paper": 35,
+    "Cardboard": 33,
+    "Metal": 13,
+    "Glass": 10,
+    "Miscellaneous Trash": 9,
+    "Textile Trash": 6,
+    "Vegetation": 4,
+    "Plastic": 1
+  },
+  "distribusi_bin": {
+    "REJECT": 64,
+    "KERTAS": 38,
+    "LOGAM_KACA": 6,
+    "RESIDU": 3
+  },
+  "n_prioritas_belum_label": 0,
+  "n_berlabel": 111,
+  "n_deteksi_palsu": 79,
+  "rasio_deteksi_palsu": 0.7117117117117117,
+  "n_objek_berlabel": 32,
+  "label_per_kelas": {
+    "Cardboard": 2,
+    "Food Organics": 0,
+    "Glass": 2,
+    "Metal": 14,
+    "Miscellaneous Trash": 1,
+    "Paper": 0,
+    "Plastic": 13,
+    "Textile Trash": 0,
+    "Vegetation": 0
+  },
+  "kekurangan_data_per_kelas": {
+    "Cardboard": 28,
+    "Food Organics": 30,
+    "Glass": 28,
+    "Metal": 16,
+    "Miscellaneous Trash": 29,
+    "Paper": 30,
+    "Plastic": 17,
+    "Textile Trash": 30,
+    "Vegetation": 30
+  },
+  "akurasi_kelas": 0.3125,
+  "akurasi_bin_tanpa_reject": 0.28125,
+  "cakupan": 0.53125,
+  "akurasi_bin_diterima": 0.17647058823529413,
+  "salah_bin": 0.4375,
+  "terpilah_benar": 0.09375,
+  "recall_per_kelas": {
+    "Cardboard": 1.0,
+    "Food Organics": null,
+    "Glass": 1.0,
+    "Metal": 0.42857142857142855,
+    "Miscellaneous Trash": 0.0,
+    "Paper": null,
+    "Plastic": 0.0,
+    "Textile Trash": null,
+    "Vegetation": null
+  },
+  "confusion": {
+    "baris_label_kolom_prediksi": [
+      "Cardboard",
+      "Food Organics",
+      "Glass",
+      "Metal",
+      "Miscellaneous Trash",
+      "Paper",
+      "Plastic",
+      "Textile Trash",
+      "Vegetation"
+    ],
+    "matriks": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        6,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        8,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "kebingungan_teratas": [
+    {
+      "label": "Plastic",
+      "prediksi": "Glass",
+      "n": 8
+    },
+    {
+      "label": "Metal",
+      "prediksi": "Cardboard",
+      "n": 5
+    },
+    {
+      "label": "Plastic",
+      "prediksi": "Paper",
+      "n": 4
+    },
+    {
+      "label": "Metal",
+      "prediksi": "Paper",
+      "n": 2
+    },
+    {
+      "label": "Plastic",
+      "prediksi": "Vegetation",
+      "n": 1
+    }
+  ],
+  "sapuan_ambang": [
+    {
+      "ambang": 0.4,
+      "cakupan": 0.90625,
+      "akurasi_bin_diterima": 0.2413793103448276,
+      "salah_bin": 0.6875
+    },
+    {
+      "ambang": 0.5,
+      "cakupan": 0.59375,
+      "akurasi_bin_diterima": 0.15789473684210525,
+      "salah_bin": 0.5
+    },
+    {
+      "ambang": 0.55,
+      "cakupan": 0.5625,
+      "akurasi_bin_diterima": 0.16666666666666666,
+      "salah_bin": 0.46875
+    },
+    {
+      "ambang": 0.61,
+      "cakupan": 0.53125,
+      "akurasi_bin_diterima": 0.17647058823529413,
+      "salah_bin": 0.4375
+    },
+    {
+      "ambang": 0.7,
+      "cakupan": 0.375,
+      "akurasi_bin_diterima": 0.16666666666666666,
+      "salah_bin": 0.3125
+    },
+    {
+      "ambang": 0.8,
+      "cakupan": 0.25,
+      "akurasi_bin_diterima": 0.25,
+      "salah_bin": 0.1875
+    },
+    {
+      "ambang": 0.9,
+      "cakupan": 0.0625,
+      "akurasi_bin_diterima": 0.0,
+      "salah_bin": 0.0625
+    }
+  ]
+}

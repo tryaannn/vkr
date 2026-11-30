@@ -1,0 +1,26 @@
+waktu,sumber,prediksi,confidence,bin,bin_conf,top3,latensi_klasifikasi_ms,latensi_gradcam_ms,ground_truth,benar,suara
+2026-11-30T13:35:14,webcam,Glass,0.9763,LOGAM_KACA,0.9763,Glass:0.976;Cardboard:0.023;Plastic:0.001,52.6,63.8,,,5/5
+2026-11-30T13:35:22,webcam,Plastic,0.8959,PLASTIK,0.8959,Plastic:0.896;Paper:0.075;Cardboard:0.011,29.8,15.0,,,5/5
+2026-11-30T13:35:28,webcam,Cardboard,0.9368,KERTAS,0.9683,Cardboard:0.937;Paper:0.032;Plastic:0.011,29.5,17.8,,,5/5
+2026-11-30T13:35:34,webcam,Metal,0.9995,LOGAM_KACA,0.9996,Metal:1.000;Cardboard:0.000;Glass:0.000,27.8,18.0,,,5/5
+2026-11-30T13:35:43,webcam,Metal,0.4968,ABAIKAN,0.9781,Metal:0.497;Miscellaneous Trash:0.180;Plastic:0.093,27.6,13.7,,,5/5
+2026-11-30T13:35:44,webcam,Miscellaneous Trash,0.6676,RESIDU,0.6698,Miscellaneous Trash:0.668;Metal:0.127;Plastic:0.084,29.2,15.7,,,5/5
+2026-11-30T13:35:56,webcam,Plastic,0.9937,PLASTIK,0.9937,Plastic:0.994;Glass:0.005;Miscellaneous Trash:0.001,26.6,17.3,,,5/5
+2026-11-30T13:36:07,webcam,Miscellaneous Trash,0.3590,ABAIKAN,0.9660,Miscellaneous Trash:0.359;Glass:0.209;Paper:0.182,29.8,16.4,,,5/5
+2026-11-30T13:36:13,webcam,Miscellaneous Trash,0.2951,ABAIKAN,0.9829,Miscellaneous Trash:0.295;Textile Trash:0.217;Metal:0.199,26.2,14.3,,,4/5
+2026-11-30T13:36:36,webcam,Miscellaneous Trash,0.9442,ABAIKAN,0.8021,Miscellaneous Trash:0.944;Plastic:0.021;Textile Trash:0.014,29.5,17.6,,,5/5
+2026-11-30T13:36:37,webcam,Miscellaneous Trash,0.7422,ABAIKAN,0.9059,Miscellaneous Trash:0.742;Cardboard:0.079;Plastic:0.070,30.3,14.9,,,5/5
+2026-11-30T13:36:41,webcam,Miscellaneous Trash,0.7173,ABAIKAN,0.8255,Miscellaneous Trash:0.717;Textile Trash:0.130;Cardboard:0.109,27.8,17.5,,,5/5
+2026-11-30T13:37:04,webcam,Paper,0.6851,ABAIKAN,0.8630,Paper:0.685;Miscellaneous Trash:0.132;Cardboard:0.086,29.3,16.4,,,5/5
+2026-11-30T13:37:24,webcam,Miscellaneous Trash,0.9137,RESIDU,0.9164,Miscellaneous Trash:0.914;Plastic:0.042;Cardboard:0.023,31.0,16.0,,,5/5
+2026-11-30T13:37:29,webcam,Metal,0.3555,ABAIKAN,0.9972,Metal:0.356;Miscellaneous Trash:0.235;Paper:0.170,26.3,13.4,,,5/5
+2026-11-30T13:37:38,webcam,Cardboard,0.3208,REJECT,0.3407,Cardboard:0.321;Metal:0.249;Textile Trash:0.167,27.4,18.4,,,2/5
+2026-11-30T13:37:52,webcam,Glass,0.7108,LOGAM_KACA,0.7694,Glass:0.711;Plastic:0.208;Metal:0.059,28.4,17.5,,,5/5
+2026-11-30T13:38:02,webcam,Glass,0.5136,ABAIKAN,0.9989,Glass:0.514;Textile Trash:0.201;Food Organics:0.065,26.5,13.5,,,4/5
+2026-11-30T13:38:03,webcam,Textile Trash,0.4133,ABAIKAN,0.9491,Textile Trash:0.413;Paper:0.199;Miscellaneous Trash:0.165,40.7,19.7,,,5/5
+2026-11-30T13:38:13,webcam,Metal,0.9674,LOGAM_KACA,0.9680,Metal:0.967;Miscellaneous Trash:0.023;Cardboard:0.008,29.3,21.7,,,5/5
+2026-11-30T13:38:19,webcam,Miscellaneous Trash,0.3637,ABAIKAN,0.9712,Miscellaneous Trash:0.364;Textile Trash:0.202;Metal:0.152,26.0,14.1,,,5/5
+2026-11-30T13:38:21,webcam,Miscellaneous Trash,0.3492,ABAIKAN,0.9795,Miscellaneous Trash:0.349;Metal:0.217;Textile Trash:0.159,30.3,14.8,,,4/5
+2026-11-30T13:38:25,webcam,Glass,0.2365,ABAIKAN,0.9983,Glass:0.236;Paper:0.185;Textile Trash:0.160,25.1,14.2,,,3/5
+2026-11-30T13:38:47,webcam,Metal,0.9990,LOGAM_KACA,0.9995,Metal:0.999;Glass:0.001;Cardboard:0.000,27.0,14.0,,,5/5
+2026-11-30T13:39:08,webcam,Miscellaneous Trash,0.4732,ABAIKAN,0.9462,Miscellaneous Trash:0.473;Paper:0.423;Metal:0.039,26.6,14.5,,,4/5

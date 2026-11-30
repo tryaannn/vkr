@@ -1,0 +1,21 @@
+waktu,sumber,prediksi,confidence,bin,bin_conf,top3,latensi_klasifikasi_ms,latensi_gradcam_ms,ground_truth,benar,suara
+2026-11-30T12:54:15,webcam,Paper,0.5707,KERTAS,0.7036,Paper:0.571;Cardboard:0.133;Metal:0.071,40.5,27.1,,,5/5
+2026-11-30T12:54:22,webcam,Paper,0.4826,KERTAS,0.8661,Paper:0.483;Cardboard:0.384;Textile Trash:0.079,30.7,14.5,,,4/5
+2026-11-30T12:54:26,webcam,Paper,0.5046,KERTAS,0.6326,Paper:0.505;Cardboard:0.128;Textile Trash:0.100,29.3,13.8,,,5/5
+2026-11-30T12:54:29,webcam,Paper,0.4923,KERTAS,0.8065,Paper:0.492;Cardboard:0.314;Textile Trash:0.142,28.6,17.5,,,5/5
+2026-11-30T12:54:35,webcam,Paper,0.6521,KERTAS,0.9070,Paper:0.652;Cardboard:0.255;Textile Trash:0.046,30.9,21.0,,,5/5
+2026-11-30T12:54:38,webcam,Paper,0.5379,KERTAS,0.6773,Paper:0.538;Cardboard:0.139;Food Organics:0.090,28.5,16.1,,,5/5
+2026-11-30T12:54:42,webcam,Paper,0.4158,KERTAS,0.7079,Paper:0.416;Cardboard:0.292;Food Organics:0.076,28.6,18.4,,,5/5
+2026-11-30T12:54:46,webcam,Glass,0.3792,REJECT,0.4285,Glass:0.379;Cardboard:0.271;Plastic:0.116,29.5,14.6,,,4/5
+2026-11-30T12:54:50,webcam,Paper,0.3900,KERTAS,0.7208,Paper:0.390;Cardboard:0.331;Textile Trash:0.075,28.2,14.4,,,5/5
+2026-11-30T12:54:54,webcam,Cardboard,0.7457,KERTAS,0.8058,Cardboard:0.746;Glass:0.092;Paper:0.060,29.8,17.2,,,5/5
+2026-11-30T12:54:58,webcam,Cardboard,0.5859,KERTAS,0.6575,Cardboard:0.586;Metal:0.146;Paper:0.072,27.6,17.5,,,5/5
+2026-11-30T12:55:02,webcam,Glass,0.4852,REJECT,0.5171,Glass:0.485;Paper:0.148;Plastic:0.119,31.5,14.3,,,5/5
+2026-11-30T12:55:06,webcam,Glass,0.6824,LOGAM_KACA,0.6846,Glass:0.682;Plastic:0.112;Miscellaneous Trash:0.070,31.6,17.4,,,5/5
+2026-11-30T12:55:10,webcam,Cardboard,0.7058,KERTAS,0.7572,Cardboard:0.706;Metal:0.074;Paper:0.051,28.2,15.0,,,5/5
+2026-11-30T12:55:14,webcam,Glass,0.7523,LOGAM_KACA,0.7538,Glass:0.752;Plastic:0.079;Paper:0.073,28.3,16.5,,,5/5
+2026-11-30T12:55:23,webcam,Paper,0.4539,KERTAS,0.7978,Paper:0.454;Cardboard:0.344;Textile Trash:0.087,27.9,14.7,,,4/5
+2026-11-30T12:55:26,webcam,Cardboard,0.5152,KERTAS,0.8382,Cardboard:0.515;Paper:0.323;Textile Trash:0.071,27.7,17.0,,,5/5
+2026-11-30T12:55:30,webcam,Cardboard,0.6253,KERTAS,0.6924,Cardboard:0.625;Metal:0.121;Paper:0.067,27.5,14.1,,,5/5
+2026-11-30T12:55:34,webcam,Paper,0.7012,KERTAS,0.9190,Paper:0.701;Cardboard:0.218;Miscellaneous Trash:0.042,28.3,16.5,,,5/5
+2026-11-30T12:55:38,webcam,Cardboard,0.5151,KERTAS,0.6635,Cardboard:0.515;Paper:0.148;Glass:0.118,26.6,17.4,,,5/5

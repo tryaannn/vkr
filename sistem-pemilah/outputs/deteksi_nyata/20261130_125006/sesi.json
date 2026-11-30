@@ -1,0 +1,25 @@
+{
+  "mulai": "2026-11-30T12:50:06",
+  "kelas": [
+    "Cardboard",
+    "Food Organics",
+    "Glass",
+    "Metal",
+    "Miscellaneous Trash",
+    "Paper",
+    "Plastic",
+    "Textile Trash",
+    "Vegetation"
+  ],
+  "sumber": "webcam",
+  "checkpoint": "D:\\kuliah\\visi-komputer-dan-robotika\\proyek-deep-learning\\repo\\results\\progress4\\exp10_mobilenet_224_2stage_ft\\best_model.pt",
+  "keputusan": "bin_sum",
+  "bin_threshold": 0.61,
+  "tta": true,
+  "mask_background": false,
+  "mask_fill": "realwaste",
+  "pad_ratio": 0.05,
+  "segmentasi": "enhanced",
+  "vote_frames": 5,
+  "white_balance": 0.0
+}

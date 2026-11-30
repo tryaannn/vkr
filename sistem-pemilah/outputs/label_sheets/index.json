@@ -1,0 +1,779 @@
+[
+ {
+  "no": 0,
+  "sesi": "20261130_121019",
+  "id": "121024_0001",
+  "prediksi": "Miscellaneous Trash",
+  "bin": "RESIDU"
+ },
+ {
+  "no": 1,
+  "sesi": "20261130_121019",
+  "id": "121036_0002",
+  "prediksi": "Vegetation",
+  "bin": "REJECT"
+ },
+ {
+  "no": 2,
+  "sesi": "20261130_121019",
+  "id": "121042_0003",
+  "prediksi": "Glass",
+  "bin": "REJECT"
+ },
+ {
+  "no": 3,
+  "sesi": "20261130_121019",
+  "id": "121054_0004",
+  "prediksi": "Miscellaneous Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 4,
+  "sesi": "20261130_121019",
+  "id": "121101_0005",
+  "prediksi": "Miscellaneous Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 5,
+  "sesi": "20261130_121019",
+  "id": "121108_0006",
+  "prediksi": "Plastic",
+  "bin": "REJECT"
+ },
+ {
+  "no": 6,
+  "sesi": "20261130_121019",
+  "id": "121122_0007",
+  "prediksi": "Glass",
+  "bin": "LOGAM_KACA"
+ },
+ {
+  "no": 7,
+  "sesi": "20261130_121019",
+  "id": "121151_0008",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 8,
+  "sesi": "20261130_121019",
+  "id": "121201_0009",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 9,
+  "sesi": "20261130_121246",
+  "id": "121250_0001",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 10,
+  "sesi": "20261130_121246",
+  "id": "121254_0002",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 11,
+  "sesi": "20261130_121246",
+  "id": "121309_0003",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 12,
+  "sesi": "20261130_121246",
+  "id": "121334_0004",
+  "prediksi": "Vegetation",
+  "bin": "REJECT"
+ },
+ {
+  "no": 13,
+  "sesi": "20261130_121246",
+  "id": "121341_0005",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 14,
+  "sesi": "20261130_121246",
+  "id": "121351_0006",
+  "prediksi": "Miscellaneous Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 15,
+  "sesi": "20261130_121246",
+  "id": "121355_0007",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 16,
+  "sesi": "20261130_121246",
+  "id": "121402_0008",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 17,
+  "sesi": "20261130_121246",
+  "id": "121406_0009",
+  "prediksi": "Textile Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 18,
+  "sesi": "20261130_121246",
+  "id": "121410_0010",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 19,
+  "sesi": "20261130_121246",
+  "id": "121414_0011",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 20,
+  "sesi": "20261130_121246",
+  "id": "121422_0012",
+  "prediksi": "Miscellaneous Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 21,
+  "sesi": "20261130_121246",
+  "id": "121426_0013",
+  "prediksi": "Miscellaneous Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 22,
+  "sesi": "20261130_121246",
+  "id": "121430_0014",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 23,
+  "sesi": "20261130_121246",
+  "id": "121437_0015",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 24,
+  "sesi": "20261130_121246",
+  "id": "121441_0016",
+  "prediksi": "Vegetation",
+  "bin": "REJECT"
+ },
+ {
+  "no": 25,
+  "sesi": "20261130_121246",
+  "id": "121445_0017",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 26,
+  "sesi": "20261130_121246",
+  "id": "121450_0018",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 27,
+  "sesi": "20261130_121246",
+  "id": "121456_0019",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 28,
+  "sesi": "20261130_121246",
+  "id": "121504_0020",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 29,
+  "sesi": "20261130_121246",
+  "id": "121509_0021",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 30,
+  "sesi": "20261130_121246",
+  "id": "121514_0022",
+  "prediksi": "Miscellaneous Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 31,
+  "sesi": "20261130_121246",
+  "id": "121527_0023",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 32,
+  "sesi": "20261130_121246",
+  "id": "121531_0024",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 33,
+  "sesi": "20261130_121246",
+  "id": "121535_0025",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 34,
+  "sesi": "20261130_121246",
+  "id": "121540_0026",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 35,
+  "sesi": "20261130_121246",
+  "id": "121548_0027",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 36,
+  "sesi": "20261130_121246",
+  "id": "121552_0028",
+  "prediksi": "Miscellaneous Trash",
+  "bin": "RESIDU"
+ },
+ {
+  "no": 37,
+  "sesi": "20261130_121246",
+  "id": "121559_0029",
+  "prediksi": "Metal",
+  "bin": "LOGAM_KACA"
+ },
+ {
+  "no": 38,
+  "sesi": "20261130_121246",
+  "id": "121604_0030",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 39,
+  "sesi": "20261130_121246",
+  "id": "121620_0031",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 40,
+  "sesi": "20261130_121246",
+  "id": "121628_0032",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 41,
+  "sesi": "20261130_121246",
+  "id": "121708_0033",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 42,
+  "sesi": "20261130_121246",
+  "id": "121715_0034",
+  "prediksi": "Textile Trash",
+  "bin": "RESIDU"
+ },
+ {
+  "no": 43,
+  "sesi": "20261130_121246",
+  "id": "121722_0035",
+  "prediksi": "Glass",
+  "bin": "LOGAM_KACA"
+ },
+ {
+  "no": 44,
+  "sesi": "20261130_121246",
+  "id": "121728_0036",
+  "prediksi": "Textile Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 45,
+  "sesi": "20261130_121246",
+  "id": "121736_0037",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 46,
+  "sesi": "20261130_121246",
+  "id": "121808_0038",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 47,
+  "sesi": "20261130_121246",
+  "id": "121814_0039",
+  "prediksi": "Textile Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 48,
+  "sesi": "20261130_121246",
+  "id": "121831_0040",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 49,
+  "sesi": "20261130_121246",
+  "id": "121849_0041",
+  "prediksi": "Textile Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 50,
+  "sesi": "20261130_121246",
+  "id": "121856_0042",
+  "prediksi": "Textile Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 51,
+  "sesi": "20261130_121246",
+  "id": "121906_0043",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 52,
+  "sesi": "20261130_125006",
+  "id": "125013_0001",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 53,
+  "sesi": "20261130_125006",
+  "id": "125017_0002",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 54,
+  "sesi": "20261130_125006",
+  "id": "125023_0003",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 55,
+  "sesi": "20261130_125006",
+  "id": "125026_0004",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 56,
+  "sesi": "20261130_125006",
+  "id": "125030_0005",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 57,
+  "sesi": "20261130_125006",
+  "id": "125034_0006",
+  "prediksi": "Glass",
+  "bin": "REJECT"
+ },
+ {
+  "no": 58,
+  "sesi": "20261130_125006",
+  "id": "125037_0007",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 59,
+  "sesi": "20261130_125006",
+  "id": "125041_0008",
+  "prediksi": "Glass",
+  "bin": "LOGAM_KACA"
+ },
+ {
+  "no": 60,
+  "sesi": "20261130_125006",
+  "id": "125045_0009",
+  "prediksi": "Glass",
+  "bin": "REJECT"
+ },
+ {
+  "no": 61,
+  "sesi": "20261130_125006",
+  "id": "125048_0010",
+  "prediksi": "Vegetation",
+  "bin": "REJECT"
+ },
+ {
+  "no": 62,
+  "sesi": "20261130_125006",
+  "id": "125052_0011",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 63,
+  "sesi": "20261130_125006",
+  "id": "125056_0012",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 64,
+  "sesi": "20261130_125006",
+  "id": "125100_0013",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 65,
+  "sesi": "20261130_125006",
+  "id": "125104_0014",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 66,
+  "sesi": "20261130_125006",
+  "id": "125107_0015",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 67,
+  "sesi": "20261130_125006",
+  "id": "125112_0016",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 68,
+  "sesi": "20261130_125006",
+  "id": "125115_0017",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 69,
+  "sesi": "20261130_125006",
+  "id": "125119_0018",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 70,
+  "sesi": "20261130_125006",
+  "id": "125123_0019",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 71,
+  "sesi": "20261130_125006",
+  "id": "125128_0020",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 72,
+  "sesi": "20261130_125006",
+  "id": "125132_0021",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 73,
+  "sesi": "20261130_125006",
+  "id": "125137_0022",
+  "prediksi": "Miscellaneous Trash",
+  "bin": "REJECT"
+ },
+ {
+  "no": 74,
+  "sesi": "20261130_125006",
+  "id": "125140_0023",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 75,
+  "sesi": "20261130_125006",
+  "id": "125144_0024",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 76,
+  "sesi": "20261130_125006",
+  "id": "125148_0025",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 77,
+  "sesi": "20261130_125006",
+  "id": "125152_0026",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 78,
+  "sesi": "20261130_125006",
+  "id": "125156_0027",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 79,
+  "sesi": "20261130_125006",
+  "id": "125200_0028",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 80,
+  "sesi": "20261130_125006",
+  "id": "125205_0029",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 81,
+  "sesi": "20261130_125006",
+  "id": "125208_0030",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 82,
+  "sesi": "20261130_125006",
+  "id": "125214_0031",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 83,
+  "sesi": "20261130_125006",
+  "id": "125218_0032",
+  "prediksi": "Cardboard",
+  "bin": "REJECT"
+ },
+ {
+  "no": 84,
+  "sesi": "20261130_125006",
+  "id": "125222_0033",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 85,
+  "sesi": "20261130_125006",
+  "id": "125230_0034",
+  "prediksi": "Paper",
+  "bin": "REJECT"
+ },
+ {
+  "no": 86,
+  "sesi": "20261130_125006",
+  "id": "125240_0035",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 87,
+  "sesi": "20261130_125006",
+  "id": "125244_0036",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 88,
+  "sesi": "20261130_125006",
+  "id": "125247_0037",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 89,
+  "sesi": "20261130_125006",
+  "id": "125302_0038",
+  "prediksi": "Metal",
+  "bin": "REJECT"
+ },
+ {
+  "no": 90,
+  "sesi": "20261130_125006",
+  "id": "125306_0039",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 91,
+  "sesi": "20261130_125412",
+  "id": "125415_0001",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 92,
+  "sesi": "20261130_125412",
+  "id": "125422_0002",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 93,
+  "sesi": "20261130_125412",
+  "id": "125426_0003",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 94,
+  "sesi": "20261130_125412",
+  "id": "125429_0004",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 95,
+  "sesi": "20261130_125412",
+  "id": "125435_0005",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 96,
+  "sesi": "20261130_125412",
+  "id": "125438_0006",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 97,
+  "sesi": "20261130_125412",
+  "id": "125442_0007",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 98,
+  "sesi": "20261130_125412",
+  "id": "125446_0008",
+  "prediksi": "Glass",
+  "bin": "REJECT"
+ },
+ {
+  "no": 99,
+  "sesi": "20261130_125412",
+  "id": "125450_0009",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 100,
+  "sesi": "20261130_125412",
+  "id": "125454_0010",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 101,
+  "sesi": "20261130_125412",
+  "id": "125458_0011",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 102,
+  "sesi": "20261130_125412",
+  "id": "125502_0012",
+  "prediksi": "Glass",
+  "bin": "REJECT"
+ },
+ {
+  "no": 103,
+  "sesi": "20261130_125412",
+  "id": "125506_0013",
+  "prediksi": "Glass",
+  "bin": "LOGAM_KACA"
+ },
+ {
+  "no": 104,
+  "sesi": "20261130_125412",
+  "id": "125510_0014",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 105,
+  "sesi": "20261130_125412",
+  "id": "125514_0015",
+  "prediksi": "Glass",
+  "bin": "LOGAM_KACA"
+ },
+ {
+  "no": 106,
+  "sesi": "20261130_125412",
+  "id": "125523_0016",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 107,
+  "sesi": "20261130_125412",
+  "id": "125526_0017",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 108,
+  "sesi": "20261130_125412",
+  "id": "125530_0018",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 109,
+  "sesi": "20261130_125412",
+  "id": "125534_0019",
+  "prediksi": "Paper",
+  "bin": "KERTAS"
+ },
+ {
+  "no": 110,
+  "sesi": "20261130_125412",
+  "id": "125538_0020",
+  "prediksi": "Cardboard",
+  "bin": "KERTAS"
+ }
+]

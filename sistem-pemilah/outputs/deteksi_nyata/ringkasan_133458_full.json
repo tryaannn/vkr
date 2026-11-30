@@ -1,0 +1,252 @@
+{
+  "n_deteksi": 25,
+  "n_sesi": 1,
+  "reject_rate": 0.04,
+  "mean_bin_conf": 0.9064648000000001,
+  "distribusi_prediksi": {
+    "Miscellaneous Trash": 10,
+    "Metal": 5,
+    "Glass": 4,
+    "Plastic": 2,
+    "Cardboard": 2,
+    "Paper": 1,
+    "Textile Trash": 1
+  },
+  "distribusi_bin": {
+    "ABAIKAN": 14,
+    "LOGAM_KACA": 5,
+    "PLASTIK": 2,
+    "RESIDU": 2,
+    "KERTAS": 1,
+    "REJECT": 1
+  },
+  "n_prioritas_belum_label": 0,
+  "n_berlabel": 25,
+  "n_deteksi_palsu": 12,
+  "rasio_deteksi_palsu": 0.48,
+  "n_objek_berlabel": 13,
+  "filter_bukan_sampah": {
+    "n_diabaikan": 14,
+    "palsu_tertahan": 0.9166666666666666,
+    "objek_terbuang": 0.23076923076923078
+  },
+  "label_per_kelas": {
+    "Cardboard": 1,
+    "Food Organics": 0,
+    "Glass": 1,
+    "Metal": 4,
+    "Miscellaneous Trash": 1,
+    "Paper": 1,
+    "Plastic": 5,
+    "Textile Trash": 0,
+    "Vegetation": 0
+  },
+  "kekurangan_data_per_kelas": {
+    "Cardboard": 29,
+    "Food Organics": 30,
+    "Glass": 29,
+    "Metal": 26,
+    "Miscellaneous Trash": 29,
+    "Paper": 29,
+    "Plastic": 25,
+    "Textile Trash": 30,
+    "Vegetation": 30
+  },
+  "akurasi_kelas": 0.6923076923076923,
+  "akurasi_bin_tanpa_reject": 0.7692307692307693,
+  "cakupan": 0.6923076923076923,
+  "akurasi_bin_diterima": 0.6666666666666666,
+  "salah_bin": 0.23076923076923078,
+  "terpilah_benar": 0.46153846153846156,
+  "recall_per_kelas": {
+    "Cardboard": 1.0,
+    "Food Organics": null,
+    "Glass": 1.0,
+    "Metal": 0.75,
+    "Miscellaneous Trash": 1.0,
+    "Paper": 1.0,
+    "Plastic": 0.4,
+    "Textile Trash": null,
+    "Vegetation": null
+  },
+  "confusion": {
+    "baris_label_kolom_prediksi": [
+      "Cardboard",
+      "Food Organics",
+      "Glass",
+      "Metal",
+      "Miscellaneous Trash",
+      "Paper",
+      "Plastic",
+      "Textile Trash",
+      "Vegetation"
+    ],
+    "matriks": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "kebingungan_teratas": [
+    {
+      "label": "Plastic",
+      "prediksi": "Miscellaneous Trash",
+      "n": 1
+    },
+    {
+      "label": "Metal",
+      "prediksi": "Cardboard",
+      "n": 1
+    },
+    {
+      "label": "Plastic",
+      "prediksi": "Glass",
+      "n": 1
+    },
+    {
+      "label": "Plastic",
+      "prediksi": "Metal",
+      "n": 1
+    }
+  ],
+  "sapuan_ambang": [
+    {
+      "ambang": 0.4,
+      "cakupan": 0.9230769230769231,
+      "akurasi_bin_diterima": 0.75,
+      "salah_bin": 0.23076923076923078
+    },
+    {
+      "ambang": 0.5,
+      "cakupan": 0.9230769230769231,
+      "akurasi_bin_diterima": 0.75,
+      "salah_bin": 0.23076923076923078
+    },
+    {
+      "ambang": 0.55,
+      "cakupan": 0.9230769230769231,
+      "akurasi_bin_diterima": 0.75,
+      "salah_bin": 0.23076923076923078
+    },
+    {
+      "ambang": 0.61,
+      "cakupan": 0.9230769230769231,
+      "akurasi_bin_diterima": 0.75,
+      "salah_bin": 0.23076923076923078
+    },
+    {
+      "ambang": 0.7,
+      "cakupan": 0.8461538461538461,
+      "akurasi_bin_diterima": 0.8181818181818182,
+      "salah_bin": 0.15384615384615385
+    },
+    {
+      "ambang": 0.8,
+      "cakupan": 0.7692307692307693,
+      "akurasi_bin_diterima": 0.9,
+      "salah_bin": 0.07692307692307693
+    },
+    {
+      "ambang": 0.9,
+      "cakupan": 0.6153846153846154,
+      "akurasi_bin_diterima": 0.875,
+      "salah_bin": 0.07692307692307693
+    }
+  ]
+}

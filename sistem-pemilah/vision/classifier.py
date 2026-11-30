@@ -10,7 +10,13 @@ import numpy as np
 import torch
 from PIL import Image
 
-from settings import attach_dl_repo, load_settings
+from settings import HERE, attach_dl_repo, load_settings
+
+
+def cfg_path(p: str | Path) -> Path:
+    """Path relatif config -> relatif folder sistem-pemilah."""
+    p = Path(p)
+    return p if p.is_absolute() else (HERE / p).resolve()
 
 attach_dl_repo()
 from src.models import MobileNetV3Small  # noqa: E402  (impor ulang dari repo DL)
@@ -26,6 +32,7 @@ class Prediction:
     index: int
     confidence: float
     probs: np.ndarray  # [9]
+    p_nonwaste: float = 0.0  # P(BUKAN_SAMPAH) dari kepala webcam (0 bila kepala tidak dipakai)
 
     def topk(self, k: int = 3) -> list[tuple[str, float]]:
         order = np.argsort(self.probs)[::-1][:k]
@@ -41,7 +48,8 @@ def aggregate_votes(preds: list[Prediction]) -> tuple[Prediction, int]:
     mean_probs = np.mean([p.probs for p in preds], axis=0)
     idx = int(mean_probs.argmax())
     agree = sum(int(p.index == idx) for p in preds)
-    return Prediction(CLASS_NAMES[idx], idx, float(mean_probs[idx]), mean_probs), agree
+    p_non = float(np.mean([p.p_nonwaste for p in preds]))
+    return Prediction(CLASS_NAMES[idx], idx, float(mean_probs[idx]), mean_probs, p_non), agree
 
 
 def sharpness(img_bgr: np.ndarray) -> float:
@@ -123,6 +131,34 @@ class WasteClassifier:
         self.transform = get_transforms(MODEL_NAME, split="val", augment=False, image_size=self.image_size)
         self.threshold = float(cfg["classifier"]["confidence_threshold"])
         self.tta = bool(cfg["classifier"].get("tta", False))
+        # Kepala webcam opsional (eval/finetune_webcam.py): Linear(1024 -> 9 kelas + BUKAN_SAMPAH) di atas
+        # fitur backbone EXP-10 yang beku. Checkpoint DL tetap tidak diubah.
+        self.head: torch.nn.Linear | None = None
+        self.head_mode = "off"
+        self.nonwaste_threshold = float(cfg["classifier"].get("nonwaste_threshold", 0.5))
+        head_path = cfg["classifier"].get("webcam_head")
+        if head_path:
+            self.load_head(cfg_path(head_path), str(cfg["classifier"].get("webcam_head_mode", "objectness")))
+
+    def load_head(self, path: str | Path, mode: str = "objectness") -> None:
+        """mode objectness: 9 kelas tetap dari kepala asli, kepala baru hanya memberi P(BUKAN_SAMPAH).
+        mode full: 9 kelas juga dari kepala baru (renormalisasi tanpa BUKAN_SAMPAH)."""
+        if mode not in ("objectness", "full"):
+            raise ValueError(f"webcam_head_mode tidak dikenal: {mode}")
+        ck = torch.load(Path(path), map_location=self.device, weights_only=True)
+        if list(ck["classes"][:NUM_CLASSES]) != list(CLASS_NAMES):
+            raise ValueError("Urutan kelas kepala webcam != CLASS_NAMES")
+        w = ck["weight"]
+        self.head = torch.nn.Linear(w.shape[1], w.shape[0]).to(self.device).eval()
+        self.head.load_state_dict({"weight": w, "bias": ck["bias"]})
+        self.head_mode = mode
+
+    @torch.inference_mode()
+    def features(self, x: torch.Tensor) -> torch.Tensor:
+        """Fitur 1024-d sebelum lapisan linear terakhir (identik dengan jalur forward torchvision)."""
+        net = self.model.network
+        f = torch.flatten(net.avgpool(net.features(x)), 1)
+        return net.classifier[:-1](f)
 
     def preprocess_bgr(self, crop_bgr: np.ndarray) -> torch.Tensor:
         rgb = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2RGB)
@@ -133,7 +169,23 @@ class WasteClassifier:
 
     @torch.inference_mode()
     def predict_tensor(self, x: torch.Tensor) -> np.ndarray:
-        return torch.softmax(self.model(x), dim=1).cpu().numpy()
+        return self.predict_tensor_ext(x)[0]
+
+    @torch.inference_mode()
+    def predict_tensor_ext(self, x: torch.Tensor) -> tuple[np.ndarray, np.ndarray]:
+        """(probs 9 kelas [B,9], P(BUKAN_SAMPAH) [B]); tanpa kepala webcam P = 0."""
+        if self.head is None:
+            p = torch.softmax(self.model(x), dim=1).cpu().numpy()
+            return p, np.zeros(len(p), np.float32)
+        f = self.features(x)
+        p10 = torch.softmax(self.head(f), dim=1)
+        p_non = p10[:, NUM_CLASSES].cpu().numpy()
+        if self.head_mode == "full":
+            p9 = p10[:, :NUM_CLASSES]
+            p9 = (p9 / p9.sum(1, keepdim=True).clamp_min(1e-8)).cpu().numpy()
+        else:
+            p9 = torch.softmax(self.model.network.classifier[-1](f), dim=1).cpu().numpy()
+        return p9, p_non
 
     def tta_batch(self, img: Image.Image, crop_frac: float = 0.85) -> torch.Tensor:
         """Test-time augmentation: [asli, flip horizontal, center-crop 85%] dalam satu batch."""
@@ -152,9 +204,13 @@ class WasteClassifier:
 
     def predict_bgr(self, crop_bgr: np.ndarray, tta: bool | None = None) -> Prediction:
         rgb = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2RGB)
-        probs = self.predict_probs_pil(Image.fromarray(rgb), tta)
+        img = Image.fromarray(rgb)
+        tta = self.tta if tta is None else tta
+        x = self.tta_batch(img) if tta else self.preprocess_pil(img)
+        p9, p_non = self.predict_tensor_ext(x)
+        probs, p_non = p9.mean(0), float(p_non.mean())
         idx = int(probs.argmax())
-        return Prediction(CLASS_NAMES[idx], idx, float(probs[idx]), probs)
+        return Prediction(CLASS_NAMES[idx], idx, float(probs[idx]), probs, p_non)
 
     def is_confident(self, pred: Prediction) -> bool:
         return pred.confidence >= self.threshold

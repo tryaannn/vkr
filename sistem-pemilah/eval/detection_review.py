@@ -3,6 +3,8 @@
     python -m eval.detection_review                         # review interaktif semua sesi (prioritas dulu)
     python -m eval.detection_review outputs/deteksi_nyata/<stamp> --all   # termasuk yang sudah dilabeli
     python -m eval.detection_review --summary               # ringkasan -> outputs/deteksi_nyata/ringkasan.json
+    python -m eval.detection_review outputs/deteksi_nyata/<stamp> --summary --out outputs/deteksi_nyata/ringkasan_pad20.json
+                                                            # A/B per konfigurasi (mask/pad tercatat di sesi.json)
     python -m eval.detection_review --export class --out outputs/dataset_webcam   # ImageFolder per kelas (fine-tune)
     python -m eval.detection_review --export bin --out outputs/crops/nyata        # untuk tune_decision --crops
 
@@ -29,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from settings import OUTPUT_DIR, load_settings  # noqa: E402
 from robot.mapping import build_class_to_bin  # noqa: E402
-from vision.detection_log import FALSE_DETECTION, LABEL_FIELDS, load_records, summarize  # noqa: E402
+from vision.detection_log import FALSE_DETECTION, LABEL_FIELDS, load_records, session_dirs, summarize  # noqa: E402
 
 CLASS_NAMES = ("Cardboard", "Food Organics", "Glass", "Metal", "Miscellaneous Trash",
                "Paper", "Plastic", "Textile Trash", "Vegetation")  # = src.models.config.CLASS_NAMES (tanpa muat torch)
@@ -178,6 +180,10 @@ def print_summary(s: dict) -> None:
           f"berlabel {s['n_berlabel']} (deteksi palsu {s['n_deteksi_palsu']}) | "
           f"prioritas belum dilabeli {s['n_prioritas_belum_label']}")
     print("Prediksi:", s["distribusi_prediksi"])
+    if "filter_bukan_sampah" in s:
+        f = s["filter_bukan_sampah"]
+        print(f"Filter bukan sampah: diabaikan {f['n_diabaikan']} | palsu tertahan {pct(f['palsu_tertahan'])} | "
+              f"objek terbuang {pct(f['objek_terbuang'])}")
     if "akurasi_kelas" in s:
         n = s["n_objek_berlabel"]
         print(f"Objek berlabel n={n}{'  (n kecil: indikatif saja)' if n < 50 else ''}")
@@ -202,7 +208,7 @@ def main() -> None:
     ap.add_argument("--all", action="store_true", help="review juga deteksi yang sudah dilabeli")
     ap.add_argument("--summary", action="store_true", help="cetak + simpan ringkasan JSON")
     ap.add_argument("--export", choices=["class", "bin"], help="ekspor deteksi berlabel")
-    ap.add_argument("--out", help="folder tujuan ekspor")
+    ap.add_argument("--out", help="folder tujuan ekspor, atau file JSON ringkasan untuk --summary")
     ap.add_argument("--target", type=int, default=30, help="target jumlah label per kelas (ringkasan)")
     args = ap.parse_args()
     recs = load_records(args.sessions or [ROOT])
@@ -215,9 +221,13 @@ def main() -> None:
         export(recs, args.export, Path(args.out), class_to_bin)
     elif args.summary:
         s = summarize(recs, CLASS_NAMES, class_to_bin, target_per_class=args.target)
+        for d in session_dirs(args.sessions or [ROOT]):
+            m = json.loads((d / "sesi.json").read_text("utf-8")) if (d / "sesi.json").exists() else {}
+            print(f"Sesi {d.name}: mask_background={m.get('mask_background')} pad_ratio={m.get('pad_ratio')} "
+                  f"mask_fill={m.get('mask_fill')} segmentasi={m.get('segmentasi')}")
         print_summary(s)
-        ROOT.mkdir(parents=True, exist_ok=True)
-        dst = ROOT / "ringkasan.json"
+        dst = Path(args.out) if args.out else ROOT / "ringkasan.json"
+        dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(json.dumps(s, indent=2, ensure_ascii=False), "utf-8")
         print(f"-> {dst}")
     else:

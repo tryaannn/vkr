@@ -29,6 +29,7 @@ import numpy as np
 
 FALSE_DETECTION = "BUKAN_SAMPAH"
 REJECT = "REJECT"
+IGNORED = "ABAIKAN"  # kepala webcam menilai bukan sampah: robot tidak bergerak (sama dengan app.IGNORED)
 LOW_MARGIN = 0.15  # selisih P(top-1) - P(top-2) di bawah ini dianggap ragu
 LABEL_FIELDS = ["id", "label", "waktu", "oleh"]
 
@@ -201,6 +202,11 @@ def summarize(recs: list[dict[str, Any]], class_names: tuple[str, ...], class_to
     obj = [r for r in labeled if r["label"] != FALSE_DETECTION]
     out.update(n_berlabel=len(labeled), n_deteksi_palsu=len(false_det),
                rasio_deteksi_palsu=_rate(len(false_det), len(labeled)), n_objek_berlabel=len(obj))
+    if any(r["bin"] == IGNORED for r in recs):  # sesi dengan filter bukan-sampah aktif
+        out["filter_bukan_sampah"] = {
+            "n_diabaikan": sum(r["bin"] == IGNORED for r in recs),
+            "palsu_tertahan": _rate(sum(r["bin"] == IGNORED for r in false_det), len(false_det)),
+            "objek_terbuang": _rate(sum(r["bin"] == IGNORED for r in obj), len(obj))}
     per_class = Counter(r["label"] for r in obj)
     out["label_per_kelas"] = {c: per_class.get(c, 0) for c in class_names}
     out["kekurangan_data_per_kelas"] = {c: max(0, target_per_class - per_class.get(c, 0)) for c in class_names}
@@ -214,7 +220,7 @@ def summarize(recs: list[dict[str, Any]], class_names: tuple[str, ...], class_to
     true_bin = [class_to_bin[r["label"]] for r in obj]
     pred_bin_argmax = [max(r["bin_probs"], key=r["bin_probs"].get) if r["bin_probs"]
                        else class_to_bin[r["prediksi"]] for r in obj]
-    accepted = [r["bin"] != REJECT for r in obj]
+    accepted = [r["bin"] not in (REJECT, IGNORED) for r in obj]
     bin_ok = [b == t for b, t in zip(pred_bin_argmax, true_bin)]
     n_obj = len(obj)
     n_acc = sum(accepted)

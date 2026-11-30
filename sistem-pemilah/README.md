@@ -45,6 +45,9 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m eval.detection_review --summary      # ringkasan deteksi nyata (REJECT, akurasi berlabel, sapuan ambang) -> ringkasan.json
 & $py -m eval.detection_review --export class --out outputs\dataset_webcam   # dataset ImageFolder untuk fine-tune
 & $py -m eval.detection_review --export bin --out outputs\crops\nyata        # lalu: tune_decision --crops outputs\crops\nyata
+& $py -m eval.finetune_webcam                  # latih kepala webcam (9 kelas + BUKAN_SAMPAH) dari deteksi berlabel, LOSO -> finetune_webcam.json, models\webcam_head.pt
+& $py app.py --head-mode full                  # A/B kepala webcam: off | objectness (default, filter bukan sampah) | full (juga ganti 9 kelas)
+& $py app.py --no-mask --pad-ratio 0.20        # crop longgar tanpa masking (objek bening)
 & $py report\build_report.py                   # draft laporan -> outputs\Laporan_VKR_KelompokART.docx
 ```
 
@@ -62,7 +65,10 @@ Label langsung di aplikasi untuk deteksi terakhir: `1`-`9` kelas sebenarnya (1 C
 (deteksi palsu), `u` hapus label. Atau label belakangan dengan `eval.detection_review` (deteksi REJECT/ragu didahulukan).
 Data berlabel dipakai untuk: (1) mengukur akurasi nyata + menimbang ulang ambang REJECT (`--summary`),
 (2) A/B konfigurasi crop (`--export bin`), (3) fine-tune (`--export class`; bagi train/val per kolom `grup`,
-karena crop voting satu deteksi hampir identik). Jangan dicampur ke test split RealWaste.
+karena crop voting satu deteksi hampir identik), (4) `eval.finetune_webcam`: kepala Linear 1024→10 di atas backbone
+EXP-10 beku (repo DL tidak diubah). Deteksi dengan P(BUKAN_SAMPAH) ≥ `nonwaste_threshold` ditandai `ABAIKAN`
+(robot tidak bergerak, tetap dicatat). Setelah menambah label baru, jalankan ulang `eval.finetune_webcam`.
+Jangan dicampur ke test split RealWaste.
 
 ## Prosedur demo webcam
 

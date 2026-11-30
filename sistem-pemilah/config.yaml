@@ -22,7 +22,14 @@ classifier:
   # eval/pipeline_benchmark.py (scene sintetis VALIDATION): gray+pad0.15 -> realwaste+pad0.05 menaikkan akurasi bin
   # 0,35->0,45 dan menurunkan salah-bin 22%->15,5% pada set konfirmasi B (cakupan 0,40->0,325).
   mask_fill: realwaste
-  white_balance: 0.0       # gray-world 0..1 (benchmark: tidak signifikan -> off)
+  # Kepala webcam (eval/finetune_webcam.py): Linear 1024 -> 9 kelas + BUKAN_SAMPAH di atas backbone EXP-10 beku,
+  # dilatih RealWaste TRAIN + deteksi webcam berlabel. null = nonaktif.
+  # objectness = hanya filter deteksi palsu (9 kelas tetap model asli); full = 9 kelas juga dari kepala webcam.
+  # LOSO 4 sesi (111 deteksi): ambang 0.7 menolak 83.5% deteksi palsu, objek hilang 6.2%, RealWaste val hilang 0%.
+  webcam_head: models/webcam_head.pt
+  webcam_head_mode: objectness
+  nonwaste_threshold: 0.7  # P(BUKAN_SAMPAH) >= ambang -> deteksi diabaikan (robot tidak bergerak)
+  white_balance: 0.0      # gray-world 0..1 (benchmark: tidak signifikan -> off)
   vote_sharpness_rel: 0.0  # lewati frame buram < rel x frame tertajam (benchmark: tidak signifikan -> off)
 
 camera:

@@ -1,0 +1,237 @@
+{
+  "protokol": "leave-one-session-out; RealWaste train + webcam berlabel; backbone beku; test split tidak disentuh",
+  "alpha": 0.5,
+  "reg": 0.001,
+  "sesi": [
+    "20261130_121019",
+    "20261130_121246",
+    "20261130_125006",
+    "20261130_125412",
+    "20261130_133458"
+  ],
+  "n_deteksi": 136,
+  "label_per_kelas": {
+    "Cardboard": 3,
+    "Food Organics": 0,
+    "Glass": 3,
+    "Metal": 18,
+    "Miscellaneous Trash": 2,
+    "Paper": 1,
+    "Plastic": 18,
+    "Textile Trash": 0,
+    "Vegetation": 0,
+    "BUKAN_SAMPAH": 91
+  },
+  "gabungan_loso": {
+    "model_asli": {
+      "n_palsu": 91,
+      "n_objek": 45,
+      "ambang_bukan_sampah": [
+        {
+          "ambang": 0.3,
+          "palsu_ditolak": 0.0,
+          "objek_hilang": 0.0
+        },
+        {
+          "ambang": 0.5,
+          "palsu_ditolak": 0.0,
+          "objek_hilang": 0.0
+        },
+        {
+          "ambang": 0.7,
+          "palsu_ditolak": 0.0,
+          "objek_hilang": 0.0
+        }
+      ],
+      "akurasi_kelas": 0.28888888888888886,
+      "cakupan": 0.5777777777777777,
+      "terpilah_benar": 0.13333333333333333
+    },
+    "kepala_webcam": {
+      "n_palsu": 91,
+      "n_objek": 45,
+      "ambang_bukan_sampah": [
+        {
+          "ambang": 0.3,
+          "palsu_ditolak": 0.9010989010989011,
+          "objek_hilang": 0.15555555555555556
+        },
+        {
+          "ambang": 0.5,
+          "palsu_ditolak": 0.8461538461538461,
+          "objek_hilang": 0.15555555555555556
+        },
+        {
+          "ambang": 0.7,
+          "palsu_ditolak": 0.8351648351648352,
+          "objek_hilang": 0.08888888888888889
+        }
+      ],
+      "akurasi_kelas": 0.8444444444444444,
+      "cakupan": 0.8,
+      "terpilah_benar": 0.7111111111111111
+    }
+  },
+  "rw_val_akurasi_9kelas_asli": 0.788218793828892,
+  "per_fold": [
+    {
+      "sesi_uji": "20261130_121019",
+      "n": 9,
+      "baru": {
+        "n_palsu": 6,
+        "n_objek": 3,
+        "ambang_bukan_sampah": [
+          {
+            "ambang": 0.3,
+            "palsu_ditolak": 0.8333333333333334,
+            "objek_hilang": 0.3333333333333333
+          },
+          {
+            "ambang": 0.5,
+            "palsu_ditolak": 0.3333333333333333,
+            "objek_hilang": 0.3333333333333333
+          },
+          {
+            "ambang": 0.7,
+            "palsu_ditolak": 0.3333333333333333,
+            "objek_hilang": 0.0
+          }
+        ],
+        "akurasi_kelas": 0.6666666666666666,
+        "cakupan": 0.3333333333333333,
+        "terpilah_benar": 0.3333333333333333
+      },
+      "rw_val_akurasi_9kelas": 0.7769985974754559,
+      "rw_val_objek_hilang@0.5": 0.0
+    },
+    {
+      "sesi_uji": "20261130_121246",
+      "n": 43,
+      "baru": {
+        "n_palsu": 37,
+        "n_objek": 6,
+        "ambang_bukan_sampah": [
+          {
+            "ambang": 0.3,
+            "palsu_ditolak": 0.8108108108108109,
+            "objek_hilang": 0.0
+          },
+          {
+            "ambang": 0.5,
+            "palsu_ditolak": 0.7837837837837838,
+            "objek_hilang": 0.0
+          },
+          {
+            "ambang": 0.7,
+            "palsu_ditolak": 0.7837837837837838,
+            "objek_hilang": 0.0
+          }
+        ],
+        "akurasi_kelas": 1.0,
+        "cakupan": 0.8333333333333334,
+        "terpilah_benar": 0.8333333333333334
+      },
+      "rw_val_akurasi_9kelas": 0.7798036465638148,
+      "rw_val_objek_hilang@0.5": 0.0
+    },
+    {
+      "sesi_uji": "20261130_125006",
+      "n": 39,
+      "baru": {
+        "n_palsu": 25,
+        "n_objek": 14,
+        "ambang_bukan_sampah": [
+          {
+            "ambang": 0.3,
+            "palsu_ditolak": 1.0,
+            "objek_hilang": 0.07142857142857142
+          },
+          {
+            "ambang": 0.5,
+            "palsu_ditolak": 1.0,
+            "objek_hilang": 0.07142857142857142
+          },
+          {
+            "ambang": 0.7,
+            "palsu_ditolak": 1.0,
+            "objek_hilang": 0.07142857142857142
+          }
+        ],
+        "akurasi_kelas": 0.9285714285714286,
+        "cakupan": 1.0,
+        "terpilah_benar": 0.9285714285714286
+      },
+      "rw_val_akurasi_9kelas": 0.7798036465638148,
+      "rw_val_objek_hilang@0.5": 0.0
+    },
+    {
+      "sesi_uji": "20261130_125412",
+      "n": 20,
+      "baru": {
+        "n_palsu": 11,
+        "n_objek": 9,
+        "ambang_bukan_sampah": [
+          {
+            "ambang": 0.3,
+            "palsu_ditolak": 1.0,
+            "objek_hilang": 0.0
+          },
+          {
+            "ambang": 0.5,
+            "palsu_ditolak": 0.9090909090909091,
+            "objek_hilang": 0.0
+          },
+          {
+            "ambang": 0.7,
+            "palsu_ditolak": 0.8181818181818182,
+            "objek_hilang": 0.0
+          }
+        ],
+        "akurasi_kelas": 1.0,
+        "cakupan": 0.6666666666666666,
+        "terpilah_benar": 0.6666666666666666
+      },
+      "rw_val_akurasi_9kelas": 0.7840112201963534,
+      "rw_val_objek_hilang@0.5": 0.0
+    },
+    {
+      "sesi_uji": "20261130_133458",
+      "n": 25,
+      "baru": {
+        "n_palsu": 12,
+        "n_objek": 13,
+        "ambang_bukan_sampah": [
+          {
+            "ambang": 0.3,
+            "palsu_ditolak": 0.9166666666666666,
+            "objek_hilang": 0.38461538461538464
+          },
+          {
+            "ambang": 0.5,
+            "palsu_ditolak": 0.9166666666666666,
+            "objek_hilang": 0.38461538461538464
+          },
+          {
+            "ambang": 0.7,
+            "palsu_ditolak": 0.9166666666666666,
+            "objek_hilang": 0.23076923076923078
+          }
+        ],
+        "akurasi_kelas": 0.6153846153846154,
+        "cakupan": 0.7692307692307693,
+        "terpilah_benar": 0.5384615384615384
+      },
+      "rw_val_akurasi_9kelas": 0.7854137447405329,
+      "rw_val_objek_hilang@0.5": 0.0
+    }
+  ],
+  "final": {
+    "rw_val_akurasi_9kelas": 0.7784011220196353,
+    "rw_val_objek_hilang": {
+      "0.3": 0.0,
+      "0.5": 0.0,
+      "0.7": 0.0
+    },
+    "path": "models/webcam_head.pt"
+  }
+}

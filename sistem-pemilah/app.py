@@ -28,6 +28,8 @@ import numpy as np
 
 from settings import OUTPUT_DIR, load_settings
 from robot.mapping import BIN_SHORT, REJECT, bin_names, build_class_to_bin, decide_bin, decide_bin_probs
+
+from vision.detection_log import IGNORED  # noqa: E402  "ABAIKAN": bukan sampah, robot tidak bergerak
 from robot.simulator import H as SIM_H, SortTask, SorterSim
 from vision.acquisition import VideoFile, Webcam, list_images, load_image
 from vision.classifier import CLASS_NAMES, Prediction, WasteClassifier, VoteCollector, aggregate_votes, gray_world
@@ -105,7 +107,7 @@ def info_strip(crop: np.ndarray | None, cam_img: np.ndarray | None, pred: Predic
     # Keputusan + statistik
     cv2.putText(p, "KEPUTUSAN", (1060, 22), FONT, 0.5, TXT, 1)
     if pred is not None and bin_name is not None:
-        bcol = BAD if bin_name == REJECT else GOOD
+        bcol = BAD if bin_name == REJECT else DIM if bin_name == IGNORED else GOOD
         scale = 0.9 if len(bin_name) <= 8 else 0.7
         cv2.putText(p, bin_name, (1060, 70), FONT, scale, bcol, 2)
         if gt is not None:
@@ -124,12 +126,18 @@ class App:
         self.args = args
         self.cfg = load_settings()
         print("Memuat model EXP-10 MobileNetV3-Small ...")
+        if args.head_mode == "off":
+            self.cfg["classifier"]["webcam_head"] = None
+        elif args.head_mode:
+            self.cfg["classifier"]["webcam_head_mode"] = args.head_mode
         self.clf = WasteClassifier(self.cfg)
         self.class_to_bin = build_class_to_bin(self.cfg, CLASS_NAMES)
         self.sim = SorterSim(self.cfg, bin_names(self.cfg))
         if args.seg_method:
             self.cfg["segmentation"]["method"] = args.seg_method
         self.seg = BackgroundSegmenter(self.cfg)
+        if args.pad_ratio is not None:  # A/B crop longgar (mis. botol bening) tanpa ubah config.yaml
+            self.seg.pad = float(args.pad_ratio)
         c = self.cfg["classifier"]
         self.vote_n = int(c["vote_frames"])
         self.vote_sharp_rel = float(c.get("vote_sharpness_rel", 0.0))
@@ -141,7 +149,8 @@ class App:
         if args.no_tta:
             self.clf.tta = False
         print(f"Keputusan: {self.decision} | TTA: {self.clf.tta} | mask latar: {self.mask_bg} ({self.mask_fill}) | "
-              f"pad: {self.seg.pad} | WB: {self.white_balance} | filter buram: {self.vote_sharp_rel}")
+              f"pad: {self.seg.pad} | WB: {self.white_balance} | filter buram: {self.vote_sharp_rel} | "
+              f"kepala webcam: {self.clf.head_mode} (ambang bukan sampah {self.clf.nonwaste_threshold})")
         self.last = dict(crop=None, cam=None, pred=None, bin=None, gt=None, bin_probs=None)
         self.writer: cv2.VideoWriter | None = None
         self.record_path = Path(args.record) if args.record else None
@@ -170,7 +179,8 @@ class App:
                 meta={"sumber": args.source, "checkpoint": str(self.cfg["checkpoint"]), "keputusan": self.decision,
                       "bin_threshold": self.bin_thr, "tta": self.clf.tta, "mask_background": self.mask_bg,
                       "mask_fill": self.mask_fill, "pad_ratio": self.seg.pad, "segmentasi": self.seg.method,
-                      "vote_frames": self.vote_n, "white_balance": self.white_balance})
+                      "vote_frames": self.vote_n, "white_balance": self.white_balance,
+                      "webcam_head_mode": self.clf.head_mode, "nonwaste_threshold": self.clf.nonwaste_threshold})
             print(f"Log deteksi nyata: {self.detlog.dir}  (label: 1-9 kelas, y benar, 0 bukan sampah, u hapus)")
             for i, n in enumerate(CLASS_NAMES, 1):
                 print(f"   {i} = {n}")
@@ -185,7 +195,11 @@ class App:
         # Voting soft: rata-rata softmax N frame; label = argmax rata-rata (konsisten dengan keputusan bin).
         pred, agree = aggregate_votes(preds)
         winner, mean_probs = pred.index, pred.probs
-        if self.decision == "bin_sum":
+        nonwaste = self.clf.head is not None and pred.p_nonwaste >= self.clf.nonwaste_threshold
+        if nonwaste:
+            # Bukan sampah (wajah, tembok, lampu, ...): tidak dikirim ke robot, tetap dicatat untuk review.
+            bin_name, bin_conf, bin_probs = IGNORED, pred.p_nonwaste, None
+        elif self.decision == "bin_sum":
             bin_name, bin_conf, bin_probs = decide_bin_probs(mean_probs, CLASS_NAMES, self.class_to_bin,
                                                              self.bin_thr)
         else:
@@ -199,8 +213,9 @@ class App:
             cam = overlay(fit(best_crop, 224, 224), heat)
         t_cam = (time.perf_counter() - t1) * 1000
         self.last.update(crop=best_crop, cam=cam, pred=pred, bin=bin_name, gt=gt, bin_probs=bin_probs)
-        self.sim.submit(SortTask(self.sim.camera_to_pick(*pick_norm), bin_name, pred.label, bin_conf,
-                                 thumb=fit(best_crop, 48, 48)))
+        if not nonwaste:
+            self.sim.submit(SortTask(self.sim.camera_to_pick(*pick_norm), bin_name, pred.label, bin_conf,
+                                     thumb=fit(best_crop, 48, 48)))
         correct = None if gt is None else int(gt == pred.label)
         if correct is not None:
             self.n_done += 1
@@ -215,7 +230,8 @@ class App:
                             bin_probs=bin_probs, agree=agree, vote_crops=crops,
                             raw_crop=self.seg.square_crop(frame, det)[0] if det is not None else None,
                             frame=frame, mask=self.seg.object_mask(frame, det) if det is not None else None,
-                            bbox=det.bbox if det is not None else None, latency_ms=t_cls)
+                            bbox=det.bbox if det is not None else None, latency_ms=t_cls,
+                            extra={"p_bukan_sampah": round(pred.p_nonwaste, 5)})
         print(f"[{source}] {pred.label} ({pred.confidence:.2f}) -> {bin_name} ({bin_conf:.2f})"
               + (f" | GT={gt}" if gt else "") + f" | cls {t_cls:.0f} ms, cam {t_cam:.0f} ms")
 
@@ -480,6 +496,10 @@ def main() -> None:
     ap.add_argument("--no-gradcam", action="store_true")
     ap.add_argument("--no-tta", action="store_true", help="matikan test-time augmentation")
     ap.add_argument("--no-mask", action="store_true", help="matikan masking latar crop")
+    ap.add_argument("--pad-ratio", type=float, default=None,
+                    help="override segmentation.pad_ratio (mis. 0.20 untuk objek bening/terpotong)")
+    ap.add_argument("--head-mode", choices=["off", "objectness", "full"],
+                    help="override classifier.webcam_head_mode (off = model asli tanpa kepala webcam)")
     ap.add_argument("--save-crops", action="store_true", help="simpan crop mentah & ber-mask ke outputs/crops/")
     ap.add_argument("--save-seg", action="store_true", help="simpan latar, frame & mask ke outputs/seg_debug/")
     ap.add_argument("--no-detlog", action="store_true",

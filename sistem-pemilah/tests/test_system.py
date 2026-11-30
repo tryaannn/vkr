@@ -175,6 +175,34 @@ def test_classifier_tta():
         assert p.probs.shape == (9,) and math.isclose(float(p.probs.sum()), 1.0, rel_tol=1e-4)
 
 
+def test_webcam_head_modes(tmp_path):
+    """objectness: 9 kelas identik dengan model asli + P(bukan sampah); full: 9 kelas dari kepala baru."""
+    torch = pytest.importorskip("torch")
+    import copy
+    from vision.classifier import WasteClassifier, aggregate_votes
+    cfg = copy.deepcopy(CFG)
+    cfg["classifier"]["webcam_head"] = None
+    clf = WasteClassifier(cfg)
+    lin = clf.model.network.classifier[-1]
+    w = torch.cat([lin.weight.detach(), torch.zeros(1, lin.weight.shape[1])])
+    b = torch.cat([lin.bias.detach(), torch.tensor([5.0])])  # kepala uji: condong ke BUKAN_SAMPAH
+    path = tmp_path / "head.pt"
+    torch.save({"weight": w, "bias": b, "classes": list(CLASSES) + ["BUKAN_SAMPAH"]}, path)
+    img = np.random.default_rng(3).integers(0, 255, (300, 300, 3), dtype=np.uint8)
+    base = clf.predict_bgr(img, tta=True)
+    assert base.p_nonwaste == 0.0
+    clf.load_head(path, "objectness")
+    p = clf.predict_bgr(img, tta=True)
+    assert np.allclose(p.probs, base.probs, atol=1e-5) and 0.5 < p.p_nonwaste <= 1.0
+    clf.load_head(path, "full")
+    pf = clf.predict_bgr(img, tta=False)
+    assert math.isclose(float(pf.probs.sum()), 1.0, rel_tol=1e-4)
+    agg, _ = aggregate_votes([p, p])
+    assert math.isclose(agg.p_nonwaste, p.p_nonwaste, rel_tol=1e-6)
+    with pytest.raises(ValueError):
+        clf.load_head(path, "salah")
+
+
 def test_simulator_gripper_and_thumb_render():
     sim = SorterSim(CFG, bin_names(CFG))
     thumb = np.full((48, 48, 3), 200, np.uint8)

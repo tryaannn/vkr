@@ -11,3 +11,6 @@ sistem-pemilah/outputs/dataset_webcam/
 
 # Office temp
 ~$*
+
+# Cache fitur fine-tune (dibuat ulang otomatis oleh eval/finetune_webcam.py)
+sistem-pemilah/outputs/finetune/cache/

@@ -4,8 +4,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Data webcam mentah (besar, berisi frame ruangan) - simpan lokal
-sistem-pemilah/outputs/deteksi_nyata/
+# Data webcam mentah turunan - simpan lokal
 sistem-pemilah/outputs/crops/
 sistem-pemilah/outputs/seg_debug/
 sistem-pemilah/outputs/dataset_webcam/

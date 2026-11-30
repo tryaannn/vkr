@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data webcam mentah (besar, berisi frame ruangan) - simpan lokal
+sistem-pemilah/outputs/deteksi_nyata/
+sistem-pemilah/outputs/crops/
+sistem-pemilah/outputs/seg_debug/
+sistem-pemilah/outputs/dataset_webcam/
+
+# Office temp
+~$*

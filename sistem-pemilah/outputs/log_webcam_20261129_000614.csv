@@ -1,0 +1,2 @@
+waktu,sumber,prediksi,confidence,bin,top3,latensi_klasifikasi_ms,latensi_gradcam_ms,ground_truth,benar
+2026-11-29T00:06:40,webcam,Glass,0.4589,REJECT,Glass:0.459;Plastic:0.424;Textile Trash:0.056,19.5,20.5,,

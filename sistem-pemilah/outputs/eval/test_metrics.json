@@ -1,0 +1,340 @@
+{
+  "model": "EXP-10 MobileNetV3-Small 224 2-stage FT",
+  "checkpoint": "D:\\kuliah\\visi-komputer-dan-robotika\\proyek-deep-learning\\repo\\results\\progress4\\exp10_mobilenet_224_2stage_ft\\best_model.pt",
+  "split": "test",
+  "n_test": 712,
+  "note": "Test set digunakan satu kali untuk evaluasi final (Proyek Akhir VKR).",
+  "torch_version": "2.7.1+cpu",
+  "batch_inference_seconds": 10.44,
+  "class_metrics": {
+    "accuracy": 0.776685,
+    "macro_precision": 0.794461,
+    "macro_recall": 0.790016,
+    "macro_f1": 0.785607,
+    "confusion_matrix": [
+      [
+        45,
+        0,
+        0,
+        6,
+        2,
+        3,
+        7,
+        2,
+        4
+      ],
+      [
+        0,
+        56,
+        0,
+        0,
+        2,
+        0,
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        55,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        108,
+        3,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        9,
+        52,
+        0,
+        2,
+        8,
+        0
+      ],
+      [
+        24,
+        0,
+        0,
+        2,
+        1,
+        45,
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        3,
+        27,
+        8,
+        3,
+        87,
+        6,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        40,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        65
+      ]
+    ],
+    "per_class": {
+      "Cardboard": {
+        "precision": 0.576923,
+        "recall": 0.652174,
+        "f1": 0.612245,
+        "support": 69
+      },
+      "Food Organics": {
+        "precision": 0.933333,
+        "recall": 0.903226,
+        "f1": 0.918033,
+        "support": 62
+      },
+      "Glass": {
+        "precision": 0.916667,
+        "recall": 0.873016,
+        "f1": 0.894309,
+        "support": 63
+      },
+      "Metal": {
+        "precision": 0.687898,
+        "recall": 0.915254,
+        "f1": 0.785455,
+        "support": 118
+      },
+      "Miscellaneous Trash": {
+        "precision": 0.742857,
+        "recall": 0.702703,
+        "f1": 0.722222,
+        "support": 74
+      },
+      "Paper": {
+        "precision": 0.849057,
+        "recall": 0.6,
+        "f1": 0.703125,
+        "support": 75
+      },
+      "Plastic": {
+        "precision": 0.813084,
+        "recall": 0.630435,
+        "f1": 0.710204,
+        "support": 138
+      },
+      "Textile Trash": {
+        "precision": 0.701754,
+        "recall": 0.833333,
+        "f1": 0.761905,
+        "support": 48
+      },
+      "Vegetation": {
+        "precision": 0.928571,
+        "recall": 1.0,
+        "f1": 0.962963,
+        "support": 65
+      }
+    }
+  },
+  "bin_metrics": {
+    "bins": [
+      "ORGANIK",
+      "KERTAS",
+      "PLASTIK",
+      "LOGAM_KACA",
+      "RESIDU"
+    ],
+    "bin_accuracy_no_reject": 0.835674,
+    "confusion_matrix": [
+      [
+        121,
+        0,
+        3,
+        0,
+        3
+      ],
+      [
+        4,
+        117,
+        10,
+        8,
+        5
+      ],
+      [
+        1,
+        6,
+        87,
+        30,
+        14
+      ],
+      [
+        0,
+        5,
+        5,
+        168,
+        3
+      ],
+      [
+        4,
+        3,
+        2,
+        11,
+        102
+      ]
+    ],
+    "threshold": 0.6,
+    "coverage_accepted": 0.776685,
+    "rejected_count": 159,
+    "bin_accuracy_on_accepted": 0.907776,
+    "class_accuracy_on_accepted": 0.864376,
+    "wrong_bin_rate_with_reject": 0.071629,
+    "rejected_that_were_wrong_class": 84
+  },
+  "reject_label": "REJECT",
+  "threshold_curve": [
+    {
+      "threshold": 0.0,
+      "coverage": 1.0,
+      "accuracy": 0.776685393258427
+    },
+    {
+      "threshold": 0.05,
+      "coverage": 1.0,
+      "accuracy": 0.776685393258427
+    },
+    {
+      "threshold": 0.1,
+      "coverage": 1.0,
+      "accuracy": 0.776685393258427
+    },
+    {
+      "threshold": 0.15,
+      "coverage": 1.0,
+      "accuracy": 0.776685393258427
+    },
+    {
+      "threshold": 0.2,
+      "coverage": 1.0,
+      "accuracy": 0.776685393258427
+    },
+    {
+      "threshold": 0.25,
+      "coverage": 0.9971910112359551,
+      "accuracy": 0.7788732394366197
+    },
+    {
+      "threshold": 0.3,
+      "coverage": 0.9957865168539326,
+      "accuracy": 0.7799717912552891
+    },
+    {
+      "threshold": 0.35,
+      "coverage": 0.9803370786516854,
+      "accuracy": 0.7851002865329513
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.952247191011236,
+      "accuracy": 0.7949852507374632
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 0.9129213483146067,
+      "accuracy": 0.8092307692307692
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.8595505617977528,
+      "accuracy": 0.8349673202614379
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.824438202247191,
+      "accuracy": 0.8466780238500852
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.776685393258427,
+      "accuracy": 0.864376130198915
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 0.7303370786516854,
+      "accuracy": 0.8826923076923077
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.6910112359550562,
+      "accuracy": 0.8943089430894309
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.6432584269662921,
+      "accuracy": 0.9126637554585153
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.5856741573033708,
+      "accuracy": 0.9400479616306955
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.523876404494382,
+      "accuracy": 0.9517426273458445
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.4452247191011236,
+      "accuracy": 0.9589905362776026
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.34831460674157305,
+      "accuracy": 0.9798387096774194
+    }
+  ],
+  "segmentation": {
+    "synthetic_bbox_iou": 1.0
+  },
+  "latency_cpu": {
+    "cpu": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "torch_threads": 4,
+    "segmentation_ms": 1.9,
+    "classification_ms": 30.93,
+    "gradcam_ms": 48.84,
+    "pipeline_per_object_ms_vote5": 213.0
+  }
+}

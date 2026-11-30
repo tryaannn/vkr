@@ -1,0 +1,36 @@
+waktu,sumber,prediksi,confidence,bin,bin_conf,top3,latensi_klasifikasi_ms,latensi_gradcam_ms,ground_truth,benar,suara
+2026-11-30T11:53:27,webcam,Miscellaneous Trash,0.2639,REJECT,0.4097,Miscellaneous Trash:0.264;Vegetation:0.170;Textile Trash:0.146,51.8,63.8,,,5/5
+2026-11-30T11:54:13,webcam,Textile Trash,0.3690,REJECT,0.4906,Textile Trash:0.369;Paper:0.191;Miscellaneous Trash:0.122,32.4,19.1,,,5/5
+2026-11-30T11:54:29,webcam,Glass,0.3549,REJECT,0.3895,Glass:0.355;Cardboard:0.200;Paper:0.190,32.8,16.4,,,4/5
+2026-11-30T11:54:50,webcam,Cardboard,0.2489,REJECT,0.4668,Cardboard:0.249;Paper:0.218;Metal:0.102,26.8,14.7,,,3/5
+2026-11-30T11:54:53,webcam,Cardboard,0.3595,REJECT,0.4331,Cardboard:0.360;Miscellaneous Trash:0.269;Metal:0.217,28.3,15.6,,,5/5
+2026-11-30T11:54:58,webcam,Vegetation,0.3393,REJECT,0.3668,Vegetation:0.339;Paper:0.249;Miscellaneous Trash:0.109,28.0,15.4,,,5/5
+2026-11-30T11:55:36,webcam,Food Organics,0.4694,REJECT,0.4973,Food Organics:0.469;Glass:0.195;Miscellaneous Trash:0.164,28.4,15.1,,,5/5
+2026-11-30T11:55:39,webcam,Food Organics,0.3359,REJECT,0.4024,Food Organics:0.336;Glass:0.195;Cardboard:0.183,28.0,16.5,,,4/5
+2026-11-30T11:55:43,webcam,Textile Trash,0.2673,REJECT,0.2915,Textile Trash:0.267;Vegetation:0.131;Paper:0.128,28.3,17.1,,,5/5
+2026-11-30T11:55:47,webcam,Glass,0.2775,REJECT,0.3806,Glass:0.278;Vegetation:0.201;Food Organics:0.180,28.8,14.6,,,4/5
+2026-11-30T11:55:52,webcam,Glass,0.5790,REJECT,0.6083,Glass:0.579;Cardboard:0.104;Plastic:0.095,27.7,13.0,,,5/5
+2026-11-30T11:55:55,webcam,Vegetation,0.2306,REJECT,0.2658,Vegetation:0.231;Textile Trash:0.183;Paper:0.142,28.6,17.0,,,3/5
+2026-11-30T11:56:02,webcam,Cardboard,0.2144,REJECT,0.3774,Cardboard:0.214;Paper:0.163;Textile Trash:0.152,27.1,18.5,,,5/5
+2026-11-30T11:56:05,webcam,Glass,0.3089,REJECT,0.3428,Glass:0.309;Cardboard:0.260;Textile Trash:0.113,29.4,15.8,,,4/5
+2026-11-30T11:56:11,webcam,Glass,0.2872,REJECT,0.2943,Glass:0.287;Cardboard:0.254;Plastic:0.250,38.2,20.7,,,3/5
+2026-11-30T11:56:16,webcam,Glass,0.5712,LOGAM_KACA,0.6272,Glass:0.571;Cardboard:0.115;Food Organics:0.068,50.8,22.7,,,5/5
+2026-11-30T11:56:20,webcam,Cardboard,0.3947,REJECT,0.4259,Cardboard:0.395;Textile Trash:0.186;Food Organics:0.145,28.2,14.4,,,5/5
+2026-11-30T11:56:23,webcam,Cardboard,0.3688,REJECT,0.3989,Cardboard:0.369;Textile Trash:0.315;Vegetation:0.106,30.4,15.3,,,4/5
+2026-11-30T11:56:26,webcam,Cardboard,0.6423,KERTAS,0.6584,Cardboard:0.642;Vegetation:0.111;Food Organics:0.093,27.6,16.5,,,5/5
+2026-11-30T11:56:30,webcam,Glass,0.4569,REJECT,0.4786,Glass:0.457;Miscellaneous Trash:0.145;Food Organics:0.120,28.3,16.8,,,4/5
+2026-11-30T11:56:35,webcam,Glass,0.4518,REJECT,0.4592,Glass:0.452;Cardboard:0.240;Textile Trash:0.114,28.1,15.2,,,5/5
+2026-11-30T11:56:39,webcam,Glass,0.5999,LOGAM_KACA,0.6192,Glass:0.600;Vegetation:0.095;Plastic:0.082,27.8,13.8,,,5/5
+2026-11-30T11:56:43,webcam,Glass,0.4679,REJECT,0.5084,Glass:0.468;Cardboard:0.191;Food Organics:0.094,28.9,15.4,,,4/5
+2026-11-30T11:56:59,webcam,Paper,0.2877,REJECT,0.5579,Paper:0.288;Cardboard:0.270;Metal:0.174,32.1,17.4,,,4/5
+2026-11-30T11:57:09,webcam,Cardboard,0.3578,REJECT,0.4923,Cardboard:0.358;Textile Trash:0.177;Miscellaneous Trash:0.143,31.6,16.2,,,4/5
+2026-11-30T11:57:12,webcam,Paper,0.4646,REJECT,0.6078,Paper:0.465;Textile Trash:0.180;Cardboard:0.143,31.8,16.9,,,4/5
+2026-11-30T11:57:16,webcam,Textile Trash,0.2757,REJECT,0.4717,Textile Trash:0.276;Metal:0.242;Glass:0.230,31.4,18.6,,,2/5
+2026-11-30T11:57:20,webcam,Glass,0.3655,REJECT,0.5151,Glass:0.366;Vegetation:0.173;Textile Trash:0.151,29.6,14.7,,,5/5
+2026-11-30T11:57:24,webcam,Glass,0.2339,REJECT,0.2903,Glass:0.234;Vegetation:0.165;Textile Trash:0.135,29.0,14.2,,,3/5
+2026-11-30T11:57:27,webcam,Glass,0.5638,LOGAM_KACA,0.6267,Glass:0.564;Textile Trash:0.138;Plastic:0.093,30.8,15.9,,,5/5
+2026-11-30T11:57:36,webcam,Textile Trash,0.2623,REJECT,0.2736,Textile Trash:0.262;Glass:0.252;Cardboard:0.128,27.6,17.2,,,3/5
+2026-11-30T11:57:42,webcam,Paper,0.2761,REJECT,0.4742,Paper:0.276;Textile Trash:0.275;Cardboard:0.198,30.5,17.1,,,1/5
+2026-11-30T11:57:45,webcam,Textile Trash,0.4363,REJECT,0.4766,Textile Trash:0.436;Glass:0.182;Metal:0.087,28.6,14.0,,,5/5
+2026-11-30T11:57:50,webcam,Textile Trash,0.5617,REJECT,0.5835,Textile Trash:0.562;Cardboard:0.122;Food Organics:0.080,29.8,16.9,,,5/5
+2026-11-30T11:57:55,webcam,Textile Trash,0.6734,RESIDU,0.7139,Textile Trash:0.673;Glass:0.093;Food Organics:0.082,31.1,16.7,,,5/5

@@ -1,0 +1,10 @@
+waktu,sumber,prediksi,confidence,bin,bin_conf,top3,latensi_klasifikasi_ms,latensi_gradcam_ms,ground_truth,benar,suara
+2026-11-30T12:10:24,webcam,Miscellaneous Trash,0.4713,RESIDU,0.6167,Miscellaneous Trash:0.471;Plastic:0.242;Textile Trash:0.145,57.9,73.0,,,5/5
+2026-11-30T12:10:36,webcam,Vegetation,0.2861,REJECT,0.3782,Vegetation:0.286;Cardboard:0.187;Glass:0.148,28.8,15.4,,,5/5
+2026-11-30T12:10:42,webcam,Glass,0.4491,REJECT,0.5611,Glass:0.449;Food Organics:0.182;Cardboard:0.145,28.1,16.0,,,5/5
+2026-11-30T12:10:54,webcam,Miscellaneous Trash,0.4751,REJECT,0.5265,Miscellaneous Trash:0.475;Plastic:0.261;Cardboard:0.060,29.5,13.9,,,2/5
+2026-11-30T12:11:01,webcam,Miscellaneous Trash,0.5284,REJECT,0.6046,Miscellaneous Trash:0.528;Plastic:0.173;Textile Trash:0.076,28.6,14.5,,,5/5
+2026-11-30T12:11:08,webcam,Plastic,0.4175,REJECT,0.4175,Plastic:0.418;Miscellaneous Trash:0.248;Textile Trash:0.097,29.3,19.0,,,5/5
+2026-11-30T12:11:22,webcam,Glass,0.5461,LOGAM_KACA,0.7190,Glass:0.546;Metal:0.173;Textile Trash:0.060,28.2,15.2,,,5/5
+2026-11-30T12:11:51,webcam,Cardboard,0.5916,KERTAS,0.6497,Cardboard:0.592;Metal:0.151;Vegetation:0.087,31.7,15.8,,,5/5
+2026-11-30T12:12:01,webcam,Metal,0.3008,REJECT,0.4388,Metal:0.301;Textile Trash:0.191;Miscellaneous Trash:0.161,43.7,22.4,,,5/5

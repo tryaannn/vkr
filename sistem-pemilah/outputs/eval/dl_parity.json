@@ -1,0 +1,132 @@
+{
+  "split": "validation",
+  "n": 713,
+  "test_set_untouched": true,
+  "spec_checks": {
+    "model_name": true,
+    "checkpoint_image_size": true,
+    "config_image_size": true,
+    "dl_eval_image_size": true,
+    "dl_eval_experiment": true,
+    "class_order_dl": true,
+    "no_train_augmentation": true,
+    "resize_224_bilinear": true,
+    "imagenet_normalization": true,
+    "model_eval_mode": true
+  },
+  "vkr": {
+    "accuracy": 0.779804,
+    "macro_f1": 0.791621,
+    "confusion_matrix": [
+      [
+        50,
+        0,
+        0,
+        7,
+        2,
+        2,
+        4,
+        2,
+        2
+      ],
+      [
+        0,
+        56,
+        0,
+        1,
+        1,
+        0,
+        3,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        56,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        3,
+        105,
+        3,
+        2,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        9,
+        48,
+        1,
+        2,
+        12,
+        0
+      ],
+      [
+        16,
+        0,
+        0,
+        4,
+        1,
+        51,
+        1,
+        2,
+        0
+      ],
+      [
+        3,
+        0,
+        8,
+        26,
+        10,
+        3,
+        83,
+        5,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        44,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        63
+      ]
+    ]
+  },
+  "dl": {
+    "accuracy": 0.779804,
+    "macro_f1": 0.791621,
+    "source": "val_best_model_evaluation.json"
+  },
+  "abs_diff_accuracy": 0.0,
+  "abs_diff_macro_f1": 0.0,
+  "confusion_cells_moved": 0,
+  "mean_confidence": 0.7946,
+  "pass": true
+}

@@ -1,0 +1,63 @@
+{
+  "note": "Aturan & ambang dikunci dari validation (val_decision.json); test hanya untuk konfirmasi, tanpa penyesuaian.",
+  "variant": "bin_sum+tta",
+  "threshold": 0.61,
+  "n_test": 712,
+  "bins": [
+    "ORGANIK",
+    "KERTAS",
+    "PLASTIK",
+    "LOGAM_KACA",
+    "RESIDU"
+  ],
+  "class_accuracy": 0.7921348314606742,
+  "bin_accuracy_no_reject": 0.851123595505618,
+  "coverage_accepted": 0.827247191011236,
+  "rejected_count": 123,
+  "bin_accuracy_on_accepted": 0.9049235993208828,
+  "wrong_bin_rate_with_reject": 0.07865168539325842,
+  "confusion_matrix": [
+    [
+      120,
+      0,
+      4,
+      0,
+      3
+    ],
+    [
+      4,
+      124,
+      7,
+      4,
+      5
+    ],
+    [
+      0,
+      6,
+      88,
+      29,
+      15
+    ],
+    [
+      1,
+      5,
+      3,
+      170,
+      2
+    ],
+    [
+      4,
+      3,
+      3,
+      8,
+      104
+    ]
+  ],
+  "baseline_class_rule": {
+    "threshold": 0.6,
+    "coverage_accepted": 0.776685,
+    "bin_accuracy_on_accepted": 0.907776,
+    "wrong_bin_rate_with_reject": 0.071629,
+    "bin_accuracy_no_reject": 0.835674
+  }
+}

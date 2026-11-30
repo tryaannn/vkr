@@ -1,0 +1,2 @@
+waktu,sumber,prediksi,confidence,bin,top3,latensi_klasifikasi_ms,latensi_gradcam_ms,ground_truth,benar
+2026-11-29T00:02:06,webcam,Paper,0.6350,KERTAS,Paper:0.635;Miscellaneous Trash:0.142;Glass:0.082,35.0,55.2,,

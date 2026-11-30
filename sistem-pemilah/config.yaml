@@ -1,0 +1,79 @@
+# Konfigurasi Sistem Pemilah Sampah Otomatis (Proyek Akhir VKR)
+# Path relatif terhadap folder sistem-pemilah/
+
+dl_repo: ../../proyek-deep-learning/repo
+checkpoint: ../../proyek-deep-learning/repo/results/progress4/exp10_mobilenet_224_2stage_ft/best_model.pt
+dataset_dir: ../../proyek-deep-learning/dataset/realwaste-main/RealWaste
+image_size: 224
+
+classifier:
+  # Di bawah ambang ini prediksi dianggap "tidak yakin" -> bin REJECT.
+  # Dasar: rata-rata confidence prediksi salah pada validasi = 0,616; median prediksi benar = 0,926.
+  confidence_threshold: 0.60
+  vote_frames: 5           # voting mayoritas atas N frame stabil
+  # Aturan keputusan bin: "bin_sum" = P(bin) = jumlah P(kelas) dalam bin; "class" = bin dari argmax kelas.
+  # Dipilih pada VALIDATION split (eval/tune_decision.py -> outputs/eval/val_decision.json):
+  # bin_sum+TTA @0.61 menaikkan cakupan 0,794 -> 0,832 dengan akurasi bin diterima tetap ~0,906.
+  decision: bin_sum
+  bin_threshold: 0.61
+  tta: true                # rata-rata softmax [asli, flip horizontal, center-crop 85%]
+  mask_background: true    # latar di luar kontur objek diganti abu-abu netral sebelum klasifikasi
+  # gray | blur | realwaste. realwaste = latar beton terang bertekstur seperti citra latih (warna dari split TRAIN).
+  # eval/pipeline_benchmark.py (scene sintetis VALIDATION): gray+pad0.15 -> realwaste+pad0.05 menaikkan akurasi bin
+  # 0,35->0,45 dan menurunkan salah-bin 22%->15,5% pada set konfirmasi B (cakupan 0,40->0,325).
+  mask_fill: realwaste
+  white_balance: 0.0       # gray-world 0..1 (benchmark: tidak signifikan -> off)
+  vote_sharpness_rel: 0.0  # lewati frame buram < rel x frame tertajam (benchmark: tidak signifikan -> off)
+
+camera:
+  index: 0
+  width: 640
+  height: 480
+  # ROI kerja (area "konveyor") dalam fraksi lebar/tinggi frame: x0, y0, x1, y1
+  work_roi: [0.10, 0.08, 0.90, 0.95]
+
+segmentation:
+  # enhanced = Lab + histeresis + gabung komponen + isi lubang + filter temporal + adaptasi latar aman
+  # legacy   = versi awal (keabuan, Otsu satu ambang, kontur terbesar) untuk perbandingan A/B
+  method: enhanced
+  weight_l: 0.8            # bobot selisih kecerahan |dL| (Lab)
+  weight_chroma: 1.6       # bobot selisih warna sqrt(da^2+db^2): objek beda warna, kecerahan mirip latar
+  hysteresis_ratio: 0.25   # T_lo = r * T_hi; piksel lemah diterima hanya bila terhubung ke inti kuat (sweep seed tuning: 0.5->0.25 IoU 0.853->0.900, FP tetap 0)
+  min_diff_low: 10         # batas bawah T_lo
+  merge_gap_px: 18         # pecahan objek berjarak <= gap (px ROI) digabung jadi satu objek
+  min_blob_ratio: 0.002    # komponen lebih kecil dari ini (relatif ROI) dianggap noise
+  temporal_votes: 3        # piksel inti harus muncul di mayoritas 3 frame terakhir (tolak kedip/pantulan sesaat)
+  relight_ratio: 0.5       # >50% ROI berubah = perubahan cahaya/kamera, bukan objek
+  relight_frames: 15       # ... selama N frame -> tampilkan peringatan kalibrasi ulang
+  refine: none             # none | grabcut (perhalus tepi mask saat crop klasifikasi)
+  proc_scale: 0.5          # resolusi proses enhanced (0.5 = setengah; kernel diskalakan otomatis)
+  background_frames: 30    # jumlah frame untuk model latar (median)
+  blur_kernel: 7
+  diff_threshold: 0        # 0 = Otsu otomatis; >0 = ambang tetap
+  min_diff: 18             # batas bawah ambang agar noise kamera tidak lolos
+  morph_kernel: 7
+  min_area_ratio: 0.015    # luas kontur minimum relatif terhadap luas ROI
+  pad_ratio: 0.05          # crop rapat; objek memenuhi crop (benchmark end-to-end, lihat classifier.mask_fill)
+  fill_bgr: [181, 175, 170]  # warna latar RealWaste (median tepi 600 citra split TRAIN), dipakai mask_fill realwaste
+  stable_frames: 8         # objek harus diam selama k frame sebelum diklasifikasi
+  stable_shift_px: 12      # pergeseran centroid maksimum antar frame (piksel)
+  adapt_rate: 0.02         # laju pembaruan latar adaptif (0 = nonaktif)
+  exposure_compensation: true  # samakan median kecerahan frame dengan latar (auto-exposure kamera)
+  new_object_shift: 0.15   # objek baru bila centroid pindah > 15% diagonal ROI
+  new_object_area_ratio: 0.4   # ... atau luas berubah > 40%
+  unlock_absent_frames: 5  # kunci lepas bila area kosong selama N frame
+
+bins:
+  # 5 bin + REJECT. Nama kelas mengikuti CLASS_NAMES RealWaste.
+  ORGANIK: ["Food Organics", "Vegetation"]
+  KERTAS: ["Paper", "Cardboard"]
+  PLASTIK: ["Plastic"]
+  LOGAM_KACA: ["Metal", "Glass"]
+  RESIDU: ["Miscellaneous Trash", "Textile Trash"]
+
+robot:
+  link1: 170               # panjang lengan (piksel simulasi)
+  link2: 140
+  base: [300, 330]         # posisi pangkal lengan pada kanvas simulasi
+  move_frames: 24          # jumlah langkah trajektori per segmen gerak
+  home: [300, 140]

@@ -1,0 +1,183 @@
+{
+  "note": "Sintetis; tekstur objek dari split VALIDATION RealWaste (test split tidak dipakai).",
+  "cases": [
+    "normal",
+    "warna_kontras_rendah",
+    "terpecah",
+    "tepi_lemah"
+  ],
+  "n_per_case": 20,
+  "stay_frames": 60,
+  "noise_sigma": 3.0,
+  "config": {
+    "method": "enhanced",
+    "weight_l": 0.8,
+    "weight_chroma": 1.6,
+    "hysteresis_ratio": 0.25,
+    "min_diff_low": 10,
+    "merge_gap_px": 18,
+    "min_blob_ratio": 0.002,
+    "temporal_votes": 3,
+    "relight_ratio": 0.5,
+    "relight_frames": 15,
+    "refine": "none",
+    "proc_scale": 0.5,
+    "background_frames": 30,
+    "blur_kernel": 7,
+    "diff_threshold": 0,
+    "min_diff": 18,
+    "morph_kernel": 7,
+    "min_area_ratio": 0.015,
+    "pad_ratio": 0.15,
+    "stable_frames": 8,
+    "stable_shift_px": 12,
+    "adapt_rate": 0.02,
+    "exposure_compensation": true,
+    "new_object_shift": 0.15,
+    "new_object_area_ratio": 0.4,
+    "unlock_absent_frames": 5
+  },
+  "overall": {
+    "legacy": {
+      "mask_iou_f10": 0.3377,
+      "mask_iou_f60": 0.331,
+      "bbox_iou_f10": 0.38,
+      "bbox_iou_f60": 0.3731,
+      "ms": 4.6593,
+      "bbox_iou_f10_ge_0.8": 0.175,
+      "false_positive_rate_empty": 0.25,
+      "ghost_rate_after_removal": 0.0,
+      "missed_rate_object_present": 0.4207,
+      "n_scenes": 80
+    },
+    "enhanced": {
+      "mask_iou_f10": 0.89,
+      "mask_iou_f60": 0.8892,
+      "bbox_iou_f10": 0.9022,
+      "bbox_iou_f60": 0.9023,
+      "ms": 6.8394,
+      "grabcut_ms": 51.3224,
+      "grabcut_mask_iou": 0.9753,
+      "bbox_iou_f10_ge_0.8": 0.9125,
+      "false_positive_rate_empty": 0.0,
+      "ghost_rate_after_removal": 0.0,
+      "missed_rate_object_present": 0.05,
+      "n_scenes": 80
+    }
+  },
+  "per_case": {
+    "normal": {
+      "legacy": {
+        "mask_iou_f10": 0.5062,
+        "mask_iou_f60": 0.4983,
+        "bbox_iou_f10": 0.5952,
+        "bbox_iou_f60": 0.5821,
+        "ms": 5.001,
+        "bbox_iou_f10_ge_0.8": 0.4,
+        "false_positive_rate_empty": 0.25,
+        "ghost_rate_after_removal": 0.0,
+        "missed_rate_object_present": 0.2,
+        "n_scenes": 20
+      },
+      "enhanced": {
+        "mask_iou_f10": 0.9623,
+        "mask_iou_f60": 0.9622,
+        "bbox_iou_f10": 0.9664,
+        "bbox_iou_f60": 0.9655,
+        "ms": 7.3928,
+        "grabcut_ms": 55.8717,
+        "grabcut_mask_iou": 0.999,
+        "bbox_iou_f10_ge_0.8": 1.0,
+        "false_positive_rate_empty": 0.0,
+        "ghost_rate_after_removal": 0.0,
+        "missed_rate_object_present": 0.0,
+        "n_scenes": 20
+      }
+    },
+    "warna_kontras_rendah": {
+      "legacy": {
+        "mask_iou_f10": 0.1318,
+        "mask_iou_f60": 0.1087,
+        "bbox_iou_f10": 0.1679,
+        "bbox_iou_f60": 0.1327,
+        "ms": 4.2372,
+        "bbox_iou_f10_ge_0.8": 0.0,
+        "false_positive_rate_empty": 0.25,
+        "ghost_rate_after_removal": 0.0,
+        "missed_rate_object_present": 0.7328,
+        "n_scenes": 20
+      },
+      "enhanced": {
+        "mask_iou_f10": 0.8089,
+        "mask_iou_f60": 0.8092,
+        "bbox_iou_f10": 0.819,
+        "bbox_iou_f60": 0.8212,
+        "ms": 6.4723,
+        "grabcut_ms": 52.3008,
+        "grabcut_mask_iou": 0.9979,
+        "bbox_iou_f10_ge_0.8": 0.85,
+        "false_positive_rate_empty": 0.0,
+        "ghost_rate_after_removal": 0.0,
+        "missed_rate_object_present": 0.15,
+        "n_scenes": 20
+      }
+    },
+    "terpecah": {
+      "legacy": {
+        "mask_iou_f10": 0.3408,
+        "mask_iou_f60": 0.3456,
+        "bbox_iou_f10": 0.3701,
+        "bbox_iou_f60": 0.3947,
+        "ms": 4.4401,
+        "bbox_iou_f10_ge_0.8": 0.25,
+        "false_positive_rate_empty": 0.25,
+        "ghost_rate_after_removal": 0.0,
+        "missed_rate_object_present": 0.45,
+        "n_scenes": 20
+      },
+      "enhanced": {
+        "mask_iou_f10": 0.8948,
+        "mask_iou_f60": 0.8944,
+        "bbox_iou_f10": 0.9176,
+        "bbox_iou_f60": 0.9175,
+        "ms": 6.6721,
+        "grabcut_ms": 50.1915,
+        "grabcut_mask_iou": 0.9796,
+        "bbox_iou_f10_ge_0.8": 0.95,
+        "false_positive_rate_empty": 0.0,
+        "ghost_rate_after_removal": 0.0,
+        "missed_rate_object_present": 0.05,
+        "n_scenes": 20
+      }
+    },
+    "tepi_lemah": {
+      "legacy": {
+        "mask_iou_f10": 0.3722,
+        "mask_iou_f60": 0.3715,
+        "bbox_iou_f10": 0.3868,
+        "bbox_iou_f60": 0.3828,
+        "ms": 4.9589,
+        "bbox_iou_f10_ge_0.8": 0.05,
+        "false_positive_rate_empty": 0.25,
+        "ghost_rate_after_removal": 0.0,
+        "missed_rate_object_present": 0.3,
+        "n_scenes": 20
+      },
+      "enhanced": {
+        "mask_iou_f10": 0.8942,
+        "mask_iou_f60": 0.8909,
+        "bbox_iou_f10": 0.9059,
+        "bbox_iou_f60": 0.9052,
+        "ms": 6.8203,
+        "grabcut_ms": 47.0158,
+        "grabcut_mask_iou": 0.9282,
+        "bbox_iou_f10_ge_0.8": 0.85,
+        "false_positive_rate_empty": 0.0,
+        "ghost_rate_after_removal": 0.0,
+        "missed_rate_object_present": 0.0,
+        "n_scenes": 20
+      }
+    }
+  },
+  "real_frames_compared": 0
+}

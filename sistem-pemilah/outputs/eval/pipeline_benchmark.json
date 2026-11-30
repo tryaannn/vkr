@@ -1,0 +1,212 @@
+{
+  "note": "Scene sintetis dari split VALIDATION RealWaste (test split tidak dipakai). Bukan pengganti uji webcam berlabel.",
+  "bin_threshold": 0.61,
+  "parameter_saat_ini": {
+    "mask": "gray",
+    "pad": 0.15,
+    "wb": 0.0,
+    "sharp": 0.0,
+    "tta": true,
+    "votes": 5
+  },
+  "faktor_terpilih": {
+    "mask": {
+      "nilai": "realwaste",
+      "varian": "mask_realwaste"
+    },
+    "pad": {
+      "nilai": 0.05,
+      "varian": "pad_0.05"
+    }
+  },
+  "parameter_gabungan": {
+    "mask": "realwaste",
+    "pad": 0.05,
+    "wb": 0.0,
+    "sharp": 0.0,
+    "tta": true,
+    "votes": 5
+  },
+  "set_A": {
+    "n": 200,
+    "segmentasi": {
+      "terdeteksi": 1.0,
+      "mask_iou": 0.8526,
+      "bbox_iou": 0.8352,
+      "bbox_iou_ge_0.8": 0.85,
+      "fp_frame_kosong": 0.0,
+      "frame_sampai_stabil": 10.55,
+      "akurasi_kelas_citra_asli": 0.85
+    },
+    "varian": {
+      "saat_ini": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.29,
+        "akurasi_bin": 0.365,
+        "cakupan": 0.42,
+        "akurasi_bin_diterima": 0.4405,
+        "tersortir_benar": 0.185,
+        "salah_bin": 0.235,
+        "rerata_conf_bin": 0.5896
+      },
+      "mask_none": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.355,
+        "akurasi_bin": 0.46,
+        "cakupan": 0.26,
+        "akurasi_bin_diterima": 0.75,
+        "tersortir_benar": 0.195,
+        "salah_bin": 0.065,
+        "rerata_conf_bin": 0.5189
+      },
+      "mask_blur": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.35,
+        "akurasi_bin": 0.47,
+        "cakupan": 0.285,
+        "akurasi_bin_diterima": 0.6667,
+        "tersortir_benar": 0.19,
+        "salah_bin": 0.095,
+        "rerata_conf_bin": 0.5231
+      },
+      "mask_realwaste": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.3,
+        "akurasi_bin": 0.38,
+        "cakupan": 0.41,
+        "akurasi_bin_diterima": 0.4878,
+        "tersortir_benar": 0.2,
+        "salah_bin": 0.21,
+        "rerata_conf_bin": 0.5851
+      },
+      "pad_0.05": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.4,
+        "akurasi_bin": 0.485,
+        "cakupan": 0.365,
+        "akurasi_bin_diterima": 0.5479,
+        "tersortir_benar": 0.2,
+        "salah_bin": 0.165,
+        "rerata_conf_bin": 0.5643
+      },
+      "pad_0.30": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.24,
+        "akurasi_bin": 0.32,
+        "cakupan": 0.42,
+        "akurasi_bin_diterima": 0.4048,
+        "tersortir_benar": 0.17,
+        "salah_bin": 0.25,
+        "rerata_conf_bin": 0.592
+      },
+      "realwaste_pad_0.30": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.29,
+        "akurasi_bin": 0.35,
+        "cakupan": 0.385,
+        "akurasi_bin_diterima": 0.4545,
+        "tersortir_benar": 0.175,
+        "salah_bin": 0.21,
+        "rerata_conf_bin": 0.5784
+      },
+      "realwaste_pad_0.50": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.23,
+        "akurasi_bin": 0.28,
+        "cakupan": 0.345,
+        "akurasi_bin_diterima": 0.3768,
+        "tersortir_benar": 0.13,
+        "salah_bin": 0.215,
+        "rerata_conf_bin": 0.5544
+      },
+      "wb_grayworld_0.5": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.3,
+        "akurasi_bin": 0.385,
+        "cakupan": 0.405,
+        "akurasi_bin_diterima": 0.4691,
+        "tersortir_benar": 0.19,
+        "salah_bin": 0.215,
+        "rerata_conf_bin": 0.5748
+      },
+      "filter_buram": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.295,
+        "akurasi_bin": 0.375,
+        "cakupan": 0.44,
+        "akurasi_bin_diterima": 0.4545,
+        "tersortir_benar": 0.2,
+        "salah_bin": 0.24,
+        "rerata_conf_bin": 0.5994
+      },
+      "tanpa_tta": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.265,
+        "akurasi_bin": 0.33,
+        "cakupan": 0.515,
+        "akurasi_bin_diterima": 0.3786,
+        "tersortir_benar": 0.195,
+        "salah_bin": 0.32,
+        "rerata_conf_bin": 0.617
+      },
+      "gabungan": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.365,
+        "akurasi_bin": 0.45,
+        "cakupan": 0.435,
+        "akurasi_bin_diterima": 0.5402,
+        "tersortir_benar": 0.235,
+        "salah_bin": 0.2,
+        "rerata_conf_bin": 0.5747
+      }
+    }
+  },
+  "set_B": {
+    "n": 200,
+    "segmentasi": {
+      "terdeteksi": 1.0,
+      "mask_iou": 0.85,
+      "bbox_iou": 0.8336,
+      "bbox_iou_ge_0.8": 0.83,
+      "fp_frame_kosong": 0.0,
+      "frame_sampai_stabil": 10.54,
+      "akurasi_kelas_citra_asli": 0.745
+    },
+    "varian": {
+      "saat_ini": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.31,
+        "akurasi_bin": 0.35,
+        "cakupan": 0.4,
+        "akurasi_bin_diterima": 0.45,
+        "tersortir_benar": 0.18,
+        "salah_bin": 0.22,
+        "rerata_conf_bin": 0.5746
+      },
+      "gabungan": {
+        "n_scene": 200,
+        "terdeteksi": 1.0,
+        "akurasi_kelas": 0.34,
+        "akurasi_bin": 0.45,
+        "cakupan": 0.325,
+        "akurasi_bin_diterima": 0.5231,
+        "tersortir_benar": 0.17,
+        "salah_bin": 0.155,
+        "rerata_conf_bin": 0.5532
+      }
+    }
+  }
+}

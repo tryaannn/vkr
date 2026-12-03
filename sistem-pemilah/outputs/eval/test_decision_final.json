@@ -1,5 +1,5 @@
 {
-  "note": "Aturan & ambang dikunci dari validation (val_decision.json); test hanya untuk konfirmasi, tanpa penyesuaian.",
+  "note": "Aturan & ambang dikunci dari validation (val_decision.json); test hanya untuk konfirmasi, tanpa penyesuaian. Jumlah view TTA dipilih di validation (eval/model_ab.py).",
   "variant": "bin_sum+tta",
   "threshold": 0.61,
   "n_test": 712,
@@ -10,12 +10,14 @@
     "LOGAM_KACA",
     "RESIDU"
   ],
-  "class_accuracy": 0.7921348314606742,
-  "bin_accuracy_no_reject": 0.851123595505618,
-  "coverage_accepted": 0.827247191011236,
-  "rejected_count": 123,
-  "bin_accuracy_on_accepted": 0.9049235993208828,
-  "wrong_bin_rate_with_reject": 0.07865168539325842,
+  "tta_views": 4,
+  "class_accuracy": 0.7963483146067416,
+  "class_macro_f1": 0.8040201135949322,
+  "bin_accuracy_no_reject": 0.848314606741573,
+  "coverage_accepted": 0.8314606741573034,
+  "rejected_count": 120,
+  "bin_accuracy_on_accepted": 0.910472972972973,
+  "wrong_bin_rate_with_reject": 0.07443820224719101,
   "confusion_matrix": [
     [
       120,
@@ -25,11 +27,11 @@
       3
     ],
     [
-      4,
-      124,
+      6,
+      123,
       7,
-      4,
-      5
+      5,
+      3
     ],
     [
       0,
@@ -41,8 +43,8 @@
     [
       1,
       5,
-      3,
-      170,
+      4,
+      169,
       2
     ],
     [

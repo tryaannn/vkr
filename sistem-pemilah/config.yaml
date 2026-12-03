@@ -16,7 +16,11 @@ classifier:
   # bin_sum+TTA @0.61 menaikkan cakupan 0,794 -> 0,832 dengan akurasi bin diterima tetap ~0,906.
   decision: bin_sum
   bin_threshold: 0.61
-  tta: true                # rata-rata softmax [asli, flip horizontal, center-crop 85%]
+  tta: true                # rata-rata softmax beberapa view (TTA)
+  # 3 = [asli, flip horizontal, center-crop 85%]; 4 = + flip center-crop (TTA simetris model juara proyek DL).
+  # eval/model_ab.py (VALIDATION, EXP-10): 3 -> 4 view F1 macro 0,798 -> 0,804, akurasi bin diterima 0,907 -> 0,908,
+  # cakupan 0,832 -> 0,825; ambang terpilih tetap 0,61.
+  tta_views: 4
   mask_background: true    # latar di luar kontur objek diganti abu-abu netral sebelum klasifikasi
   # gray | blur | realwaste. realwaste = latar beton terang bertekstur seperti citra latih (warna dari split TRAIN).
   # eval/pipeline_benchmark.py (scene sintetis VALIDATION): gray+pad0.15 -> realwaste+pad0.05 menaikkan akurasi bin

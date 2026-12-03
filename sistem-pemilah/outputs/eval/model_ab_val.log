@@ -1,0 +1,14 @@
+Tahap 1: validation bersih
+  EXP-10/1v {'exp': 'EXP-10', 'views': 1, 'class_accuracy': 0.7798, 'macro_f1': 0.7916, 'nll': 0.6577, 'bin_accuracy_no_reject': 0.8303, 'thr_tuned': 0.62, 'coverage_tuned': 0.8247, 'bin_acc_tuned': 0.9065, 'coverage_at_0.61': 0.8345, 'bin_acc_at_0.61': 0.9025}
+  EXP-10/3v {'exp': 'EXP-10', 'views': 3, 'class_accuracy': 0.7882, 'macro_f1': 0.7983, 'nll': 0.6342, 'bin_accuracy_no_reject': 0.8387, 'thr_tuned': 0.61, 'coverage_tuned': 0.8317, 'bin_acc_tuned': 0.9073, 'coverage_at_0.61': 0.8317, 'bin_acc_at_0.61': 0.9073}
+  EXP-10/4v {'exp': 'EXP-10', 'views': 4, 'class_accuracy': 0.7924, 'macro_f1': 0.8039, 'nll': 0.6295, 'bin_accuracy_no_reject': 0.8359, 'thr_tuned': 0.61, 'coverage_tuned': 0.8247, 'bin_acc_tuned': 0.9082, 'coverage_at_0.61': 0.8247, 'bin_acc_at_0.61': 0.9082}
+  EXP-10 selesai (316 s)
+  EXP-12/1v {'exp': 'EXP-12', 'views': 1, 'class_accuracy': 0.7812, 'macro_f1': 0.7894, 'nll': 0.6739, 'bin_accuracy_no_reject': 0.8275, 'thr_tuned': 0.71, 'coverage_tuned': 0.77, 'bin_acc_tuned': 0.9071, 'coverage_at_0.61': 0.8597, 'bin_acc_at_0.61': 0.8777}
+  EXP-12/3v {'exp': 'EXP-12', 'views': 3, 'class_accuracy': 0.777, 'macro_f1': 0.7852, 'nll': 0.6527, 'bin_accuracy_no_reject': 0.8331, 'thr_tuned': 0.69, 'coverage_tuned': 0.7784, 'bin_acc_tuned': 0.9099, 'coverage_at_0.61': 0.8373, 'bin_acc_at_0.61': 0.8878}
+  EXP-12/4v {'exp': 'EXP-12', 'views': 4, 'class_accuracy': 0.7812, 'macro_f1': 0.7901, 'nll': 0.65, 'bin_accuracy_no_reject': 0.8303, 'thr_tuned': 0.68, 'coverage_tuned': 0.784, 'bin_acc_tuned': 0.9088, 'coverage_at_0.61': 0.8373, 'bin_acc_at_0.61': 0.8894}
+  EXP-12 selesai (203 s)
+  EXP-14/1v {'exp': 'EXP-14', 'views': 1, 'class_accuracy': 0.7574, 'macro_f1': 0.7677, 'nll': 0.7228, 'bin_accuracy_no_reject': 0.8107, 'thr_tuned': 0.68, 'coverage_tuned': 0.7237, 'bin_acc_tuned': 0.907, 'coverage_at_0.61': 0.7952, 'bin_acc_at_0.61': 0.8889}
+  EXP-14/3v {'exp': 'EXP-14', 'views': 3, 'class_accuracy': 0.7644, 'macro_f1': 0.7784, 'nll': 0.7072, 'bin_accuracy_no_reject': 0.8163, 'thr_tuned': 0.65, 'coverage_tuned': 0.7391, 'bin_acc_tuned': 0.9127, 'coverage_at_0.61': 0.784, 'bin_acc_at_0.61': 0.8945}
+  EXP-14/4v {'exp': 'EXP-14', 'views': 4, 'class_accuracy': 0.756, 'macro_f1': 0.7697, 'nll': 0.7061, 'bin_accuracy_no_reject': 0.8191, 'thr_tuned': 0.65, 'coverage_tuned': 0.7349, 'bin_acc_tuned': 0.9084, 'coverage_at_0.61': 0.7882, 'bin_acc_at_0.61': 0.8915}
+  EXP-14 selesai (116 s)
+Simpan: D:\kuliah\visi-komputer-dan-robotika\proyek-akhir-vkr\sistem-pemilah\outputs\eval\model_ab.json

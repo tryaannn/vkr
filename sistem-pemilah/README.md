@@ -2,12 +2,26 @@
 
 Lanjutan proyek Deep Learning (`../../proyek-deep-learning/repo`). Model **EXP-10 MobileNetV3-Small 224
 2-stage fine-tune** dipakai ulang langsung dari checkpoint; kode model & transformasi diimpor dari repo DL
-(repo DL tidak diubah).
+(repo DL tidak diubah). TTA 4 view = konfigurasi model final proyek DL (`results/progress5/candidate_model_lock.json`);
+jumlah view diatur `classifier.tta_views` (3 | 4) di `config.yaml`.
+
+Hasil utama (`outputs/eval/`):
+
+| Data | Konfigurasi | Akurasi kelas | F1 macro | Cakupan (tidak REJECT) | Akurasi bin diterima | Salah bin |
+| --- | --- | --- | --- | --- | --- | --- |
+| Validation 713 (`model_ab.json`) | EXP-10 TTA 3 view, τ 0,61 | 0,788 | 0,798 | 0,832 | 0,907 | – |
+| Validation 713 (`model_ab.json`) | **EXP-10 TTA 4 view, τ 0,61** | 0,792 | 0,804 | 0,825 | 0,908 | – |
+| Test 712 (`test_decision_final_3view.json`) | EXP-10 TTA 3 view | 0,792 | – | 0,827 | 0,905 | 7,9% |
+| Test 712 (`test_decision_final.json`) | **EXP-10 TTA 4 view** | 0,796 | 0,804 | 0,831 | 0,910 | 7,4% |
+
+EXP-12/EXP-14 (DL Progres 5) lebih rendah cakupannya di validation (0,78 / 0,74) → tidak dipakai.
+Test split sudah dipakai 3 kali (evaluasi awal, konfirmasi 3 view, konfirmasi 4 view); tidak ada parameter yang dipilih di test.
+`pipeline_benchmark.json` (benchmark mirip webcam) masih diukur dengan 3 view.
 
 ```
 Webcam -> segmentasi (median background Lab, selisih warna, Otsu + histeresis, morfologi, gabung komponen, filter temporal) -> pemicu stabil + crop persegi
        -> masking latar (di luar kontur -> abu netral)
-       -> MobileNetV3 + TTA (asli, flip, center-crop) + voting 5 frame + Grad-CAM
+       -> MobileNetV3 + TTA 4 view (asli, flip, center-crop 85%, flip center-crop) + voting 5 frame + Grad-CAM
        -> P(bin) = jumlah P(kelas) per bin; P(bin) < 0,61 -> REJECT (dipilih di validation)
        -> bin (ORGANIK, KERTAS, PLASTIK, LOGAM_KACA, RESIDU, REJECT)
        -> lengan 2-DOF simulasi: IK analitik + trajektori kubik + state machine pick-and-place
@@ -32,7 +46,8 @@ $py = ".\.venv\Scripts\python.exe"
 & $py app.py --record outputs\demo.mp4         # webcam + rekam video demo
 & $py app.py --source folder --path ..\..\proyek-deep-learning\dataset\realwaste-main\RealWaste --limit 30
 & $py -m eval.tune_decision                    # pilih aturan keputusan + ambang di VALIDATION -> val_decision.json
-& $py -m eval.tune_decision --final-test       # konfirmasi aturan terkunci di test (sekali; sudah dijalankan)
+& $py -m eval.tune_decision --final-test       # konfirmasi aturan terkunci di test (sudah dijalankan: 3 view lalu 4 view; JANGAN diulang)
+& $py -m eval.model_ab --skip-pipeline         # A/B checkpoint EXP-10/12/14 x TTA 1/3/4 view di VALIDATION -> model_ab.json (~15 menit)
 & $py app.py --save-crops                      # webcam + simpan crop mentah & ber-mask -> outputs\crops\<stamp>
 & $py -m eval.tune_decision --crops outputs\crops\<stamp>   # A/B mentah vs mask x TTA (subfolder nama bin = label)
 & $py -m eval.seg_benchmark                    # benchmark segmentasi legacy vs enhanced (sintetis, split validation) -> segmentation_v2.json
@@ -88,7 +103,8 @@ Jangan dicampur ke test split RealWaste.
 | `robot/` | pemetaan bin, kinematika 2-DOF, simulator + state machine |
 | `app.py` | aplikasi integrasi real-time |
 | `eval/evaluate_test.py` | evaluasi test set, level bin, trade-off ambang, Grad-CAM, latensi |
-| eval/tune_decision.py | pemilihan aturan bin-sum/TTA di validation, konfirmasi test, A/B crop webcam |
+| `eval/tune_decision.py` | pemilihan aturan bin-sum/TTA di validation, konfirmasi test, A/B crop webcam |
+| `eval/model_ab.py` | perbandingan checkpoint DL & jumlah view TTA (validation; tahap pipeline opsional) |
 | `eval/seg_benchmark.py` | benchmark segmentasi legacy vs enhanced (sintetis, tanpa test split) + proses ulang frame webcam tersimpan |
 | `report/build_report.py` | pembangun laporan .docx sesuai format dosen |
 | `outputs/` | metrik, figur, log CSV, video, laporan |

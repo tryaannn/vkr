@@ -352,7 +352,10 @@ def load_data() -> dict:
     vd = json.loads((EVAL / "val_decision.json").read_text(encoding="utf-8"))
     td = json.loads((EVAL / "test_decision_final.json").read_text(encoding="utf-8"))
     opt = {k: json.loads((EVAL / f).read_text(encoding="utf-8")) if (EVAL / f).exists() else None
-           for k, f in (("par", "dl_parity.json"), ("pb", "pipeline_benchmark.json"))}
+           for k, f in (("par", "dl_parity.json"), ("pb", "pipeline_benchmark.json"), ("ab", "model_ab.json"),
+                        ("td3", "test_decision_final_3view.json"))}
+    lock = DL_REPO / "results/progress5/candidate_model_lock.json"
+    opt["lock"] = json.loads(lock.read_text(encoding="utf-8")) if lock.exists() else None
     return {"m": m, "exps": exps, "val": val, "uji": uji, "vd": vd, "td": td, "web": webcam_logs(), **opt}
 
 
@@ -453,7 +456,8 @@ def build() -> Path:
         "Citra diakuisisi melalui webcam, objek dilokalisasi dengan background subtraction berbasis median, "
         "threshold Otsu, operasi morfologi, dan deteksi contour, kemudian diklasifikasikan ke sembilan kelas RealWaste "
         "menggunakan model MobileNetV3-Small hasil transfer learning dua tahap (EXP-10) dari proyek Deep Learning "
-        "sebelumnya. Latar di luar kontur objek dinetralkan, prediksi diperkuat test-time augmentation dan voting lima frame, "
+        "sebelumnya. Latar di luar kontur objek dinetralkan, prediksi diperkuat test-time augmentation "
+        f"{D['td'].get('tta_views', 3)} tampilan dan voting lima frame, "
         f"lalu probabilitas kelas dijumlahkan per bin dan disaring dengan ambang {num(D['td']['threshold'], 2)} yang dipilih pada "
         "data validasi untuk menentukan lima bin serta satu bin REJECT. Perintah pemilahan dieksekusi "
         "oleh simulasi lengan planar 2-DOF menggunakan inverse kinematics analitik, trajektori kubik pada joint space, "
@@ -461,7 +465,8 @@ def build() -> Path:
         f"{pct(cm['accuracy'])} dan F1 macro {num(cm['macro_f1'])}; pada level bin akurasi mencapai "
         f"{pct(bm['bin_accuracy_no_reject'])}, dan setelah mekanisme REJECT akurasi bin pada objek yang diterima naik menjadi "
         f"{pct(bm['bin_accuracy_on_accepted'])} dengan cakupan {pct(bm['coverage_accepted'])}; aturan keputusan level bin menaikkan "
-        f"cakupan menjadi {pct(D['td']['coverage_accepted'])} dengan akurasi bin diterima {pct(D['td']['bin_accuracy_on_accepted'])}. Latensi klasifikasi "
+        f"cakupan menjadi {pct(D['td']['coverage_accepted'])} dengan akurasi bin diterima {pct(D['td']['bin_accuracy_on_accepted'])} "
+        f"(TTA {D['td'].get('tta_views', 3)} tampilan). Latensi klasifikasi "
         f"pada CPU sebesar {num(lat['classification_ms'], 1)} ms per citra sehingga sistem layak berjalan real-time."))
     p = doc.add_paragraph()
     add_runs(p, "**Kata kunci:** pemilahan sampah, segmentasi citra, MobileNetV3, Grad-CAM, inverse kinematics, lengan robot 2-DOF.")
@@ -634,7 +639,9 @@ def build() -> Path:
                "Cardboard 0,32, padahal bin KERTAS sudah jelas. Karena itu keputusan akhir sistem dibuat pada level bin: probabilitas "
                "kelas dijumlahkan per bin (Persamaan 11) dan objek diterima bila probabilitas bin terbesar melampaui ambang τ (Persamaan 12). "
                "Setiap crop juga diklasifikasikan dengan test-time augmentation (TTA), yaitu rerata softmax citra asli, citra dicerminkan "
-               "horizontal, dan center-crop 85%."))
+               "horizontal, center-crop 85%"
+               + (", dan center-crop 85% yang dicerminkan (TTA simetris empat tampilan, sama dengan model final proyek Deep Learning)."
+                  if td.get("tta_views", 3) == 4 else ".")))
     equation(doc, "P(b | x) = Σ (c ∈ b) P(c | x)", 11)
     equation(doc, "bin* = arg max_b P(b | x)  jika  max_b P(b | x) ≥ τ ;  selain itu REJECT", 12)
     para(doc, (f"Varian aturan dan ambang τ dipilih hanya pada data validasi ({vd['n']} citra): τ terkecil yang mempertahankan akurasi "
@@ -642,6 +649,26 @@ def build() -> Path:
                f"dengan τ = {num(vd['final']['threshold'], 2)}."))
     table(doc, ["Bin", "Kelas RealWaste"], [[b, ", ".join(c)] for b, c in CFG["bins"].items()] +
           [["REJECT", f"P(bin) < {num(td['threshold'], 2)}"]], "Pemetaan kelas ke bin pemilahan.", [3.5, 10])
+    ab = D.get("ab")
+    if ab:
+        lk = D.get("lock")
+        intro = ("Proyek Deep Learning kemudian melatih kandidat tambahan (EXP-12 hingga EXP-16) dan mengunci kembali EXP-10 dengan "
+                 f"TTA {lk['final_champion']['tta_views']} tampilan sebagai model final. " if lk else "")
+        para(doc, (intro + "Kandidat checkpoint dan jumlah tampilan TTA dibandingkan ulang dalam sistem pemilah pada data validasi "
+                   "(eval/model_ab.py) dengan kriteria yang sama: ambang τ terkecil yang mempertahankan akurasi bin diterima "
+                   f"minimal {pct(ab['target_bin_accuracy'])}. Hasilnya ditunjukkan Tabel {TAB_NO[0] + 1}."))
+        rows = [[f"{v['exp']}", "tanpa TTA" if v["views"] == 1 else f"{v['views']} tampilan", num(v["macro_f1"]),
+                 num(v["thr_tuned"], 2), pct(v["coverage_tuned"]), pct(v["bin_acc_tuned"])] for v in ab["val_clean"].values()]
+        table(doc, ["Model", "TTA", "F1 macro", "τ", "Cakupan", "Akurasi bin diterima"], rows,
+              "Perbandingan checkpoint dan jumlah tampilan TTA pada data validasi.", [2.2, 2.6, 2.0, 1.4, 2.4, 3.4], 9)
+        e3, e4 = ab["val_clean"].get("EXP-10/3v"), ab["val_clean"].get("EXP-10/4v")
+        if e3 and e4:
+            para(doc, (f"EXP-12 dan EXP-14 memerlukan ambang lebih tinggi sehingga cakupannya lebih rendah, maka EXP-10 tetap dipakai. "
+                       f"Pada EXP-10, empat tampilan menaikkan F1 macro dari {num(e3['macro_f1'])} menjadi {num(e4['macro_f1'])} dan "
+                       f"akurasi bin diterima dari {pct(e3['bin_acc_tuned'])} menjadi {pct(e4['bin_acc_tuned'])}, dengan cakupan sedikit "
+                       f"turun ({pct(e3['coverage_tuned'])} menjadi {pct(e4['coverage_tuned'])}) dan ambang tetap "
+                       f"{num(e4['thr_tuned'], 2)}. Konfigurasi akhir memakai EXP-10 dengan TTA {td.get('tta_views', 3)} tampilan, "
+                       "konsisten dengan model final proyek Deep Learning."))
     doc.add_heading("3.5 Kontrol Lengan Robot", level=2)
     r = CFG["robot"]
     para(doc, (f"Lengan dimodelkan dengan L1 = {r['link1']} dan L2 = {r['link2']} satuan piksel simulasi, sehingga jangkauan "
@@ -660,7 +687,8 @@ def build() -> Path:
         f"Evaluasi kuantitatif satu kali pada {m['n_test']} citra test set yang belum pernah dipakai selama pelatihan maupun pemilihan model.",
         "Evaluasi level bin dan analisis trade-off ambang REJECT terhadap cakupan.",
         "Pemilihan aturan keputusan (kelas vs jumlah per bin, dengan/tanpa TTA) dan ambangnya pada data validasi; aturan terkunci "
-        "kemudian dikonfirmasi satu kali pada test set tanpa penyesuaian lagi.",
+        "kemudian dikonfirmasi pada test set tanpa penyesuaian lagi (sekali dengan TTA 3 tampilan, dan sekali lagi setelah jumlah "
+        "tampilan diganti menjadi 4 berdasarkan data validasi).",
         "Benchmark latensi segmentasi, klasifikasi, dan Grad-CAM pada CPU.",
         "Uji unit sintetis (pytest): akurasi segmentasi pada objek sintetis, FK(IK(p)) = p, penolakan titik di luar jangkauan, siklus penuh simulator ke semua bin.",
         "Uji fungsional webcam dengan objek sampah nyata yang diletakkan di area kerja.",
@@ -720,11 +748,30 @@ def build() -> Path:
           "Perbandingan aturan keputusan pada data validasi.", [4.5, 2.2, 3.0, 4.0])
     figure(doc, EVAL / "fig_val_decision_curve.png", "Kurva akurasi bin dan cakupan tiap varian pada data validasi.", 15.0)
     base = td["baseline_class_rule"]
-    para(doc, (f"Konfirmasi satu kali pada test set dengan aturan terkunci ({td['variant']}, τ = {num(td['threshold'], 2)}) menaikkan "
+    para(doc, (f"Konfirmasi pada test set dengan aturan terkunci ({td['variant']}, τ = {num(td['threshold'], 2)}) menaikkan "
                f"cakupan dari {pct(base['coverage_accepted'])} menjadi {pct(td['coverage_accepted'])}, sedangkan akurasi bin pada objek yang "
                f"diterima relatif tetap ({pct(base['bin_accuracy_on_accepted'])} → {pct(td['bin_accuracy_on_accepted'])}). Proporsi objek "
                f"yang masuk bin keliru berubah dari {pct(base['wrong_bin_rate_with_reject'])} menjadi {pct(td['wrong_bin_rate_with_reject'])}, "
                "sehingga keuntungan utama aturan level bin adalah berkurangnya penolakan yang tidak perlu."))
+    td3, lk = D.get("td3"), D.get("lock")
+    if td3 and td.get("tta_views", 3) != td3.get("tta_views", 3):
+        rows = [[f"TTA {t.get('tta_views', 3)} tampilan", pct(t["class_accuracy"]), pct(t["coverage_accepted"]),
+                 pct(t["bin_accuracy_on_accepted"]), pct(t["wrong_bin_rate_with_reject"])] for t in (td3, td)]
+        table(doc, ["Konfigurasi", "Akurasi kelas", "Cakupan", "Akurasi bin diterima", "Salah bin"], rows,
+              f"Konfirmasi test set aturan {td['variant']} (τ = {num(td['threshold'], 2)}) dengan 3 dan 4 tampilan TTA.",
+              [3.4, 2.6, 2.4, 3.4, 2.4], 9)
+        ref = ""
+        if lk:
+            bt = lk["blind_test_result"]
+            ref = (f" Sebagai pembanding independen, blind test proyek Deep Learning untuk EXP-10 dengan TTA {bt['tta_views']} tampilan "
+                   f"memperoleh akurasi {pct(bt['test_accuracy'])} dan F1 macro {num(bt['test_macro_f1'])}.")
+        para(doc, ("Jumlah tampilan TTA diganti dari 3 menjadi 4 berdasarkan data validasi (Subbab 3.4), lalu aturan yang sama dikonfirmasi "
+                   f"ulang pada test set. Cakupan berubah dari {pct(td3['coverage_accepted'])} menjadi {pct(td['coverage_accepted'])}, "
+                   f"akurasi bin diterima dari {pct(td3['bin_accuracy_on_accepted'])} menjadi {pct(td['bin_accuracy_on_accepted'])}, dan "
+                   f"objek yang masuk bin keliru dari {pct(td3['wrong_bin_rate_with_reject'])} menjadi {pct(td['wrong_bin_rate_with_reject'])}."
+                   + ref + " Perlu dicatat bahwa test set telah dipakai tiga kali (evaluasi awal, konfirmasi 3 tampilan, dan konfirmasi "
+                   "4 tampilan). Tidak ada parameter yang dipilih berdasarkan test set, tetapi pemakaian berulang membuat angka test "
+                   "sedikit kurang independen dibanding evaluasi tunggal, sehingga selisih sekecil ini sebaiknya dibaca sebagai setara."))
     doc.add_heading("4.3 Interpretasi dengan Grad-CAM", level=2)
     para(doc, ("Gambar berikut memperlihatkan peta Grad-CAM pada contoh test set. Pada prediksi benar, aktivasi tinggi umumnya terpusat pada "
                "objek, bukan latar, sehingga model tidak sekadar mengandalkan konteks lingkungan. Pada prediksi salah, aktivasi cenderung "
@@ -777,7 +824,9 @@ def build() -> Path:
                    "menempelkan citra split validasi (dipotong elips/persegi membulat, sisi 150-300 piksel) ke latar meja bertekstur "
                    "dengan bayangan, lalu menerapkan degradasi kamera per scene: color cast, gamma/eksposur, defocus, derau, dan kompresi "
                    "JPEG. Objek digerakkan masuk dengan motion blur, lalu diam dengan 30% frame defocus sesaat. Setiap scene melewati alur "
-                   "aplikasi yang sama: segmentasi, pemicu stabil, lima crop voting, TTA, dan keputusan level bin."))
+                   "aplikasi yang sama: segmentasi, pemicu stabil, lima crop voting, TTA, dan keputusan level bin. Benchmark ini "
+                   "dijalankan sebelum TTA diganti menjadi 4 tampilan, sehingga angkanya memakai TTA 3 tampilan; pada data validasi "
+                   "selisih kedua konfigurasi kurang dari satu poin persen."))
         sa = A["segmentasi"]
         para(doc, (f"Pada {A['n']} scene set A, segmentasi mendeteksi {pct(sa['terdeteksi'])} objek dengan IoU mask {num(sa['mask_iou'])}, "
                    f"IoU bbox {num(sa['bbox_iou'])}, dan deteksi palsu frame kosong {pct(sa['fp_frame_kosong'])}; objek dinyatakan stabil "
@@ -815,9 +864,12 @@ def build() -> Path:
         ["Segmentasi per frame", num(lat["segmentation_ms"], 2)],
         ["Klasifikasi per crop (CPU)", num(lat["classification_ms"], 2)],
         *([["Klasifikasi per crop dengan TTA (3 tampilan)", num(LAT_TTA["tta"], 2)]] if LAT_TTA else []),
+        *([["Klasifikasi per crop dengan TTA (4 tampilan, dipakai)", num(LAT_TTA["tta4"], 2)]] if LAT_TTA and "tta4" in LAT_TTA else []),
         ["Grad-CAM per objek", num(lat["gradcam_ms"], 2)],
-        ["Total per objek (5 voting + Grad-CAM)", num(lat["pipeline_per_object_ms_vote5"], 1)],
-    ], f"Latensi pada CPU ({lat['cpu'] or 'laptop'}).", [8.0, 4.5])
+        ["Total per objek tanpa TTA (5 voting + Grad-CAM)", num(lat["pipeline_per_object_ms_vote5"], 1)],
+        *([["Total per objek dengan TTA 4 tampilan (5 voting + Grad-CAM)",
+            num(lat["segmentation_ms"] + 5 * LAT_TTA["tta4"] + lat["gradcam_ms"], 1)]] if LAT_TTA and "tta4" in LAT_TTA else []),
+    ], f"Latensi pada CPU ({lat['cpu'] or 'laptop'}). Baris TTA diukur terpisah pada sesi yang berbeda.", [8.0, 4.5])
     para(doc, ("Waktu keputusan per objek jauh di bawah satu detik, sedangkan durasi gerak lengan dalam simulasi beberapa detik, sehingga "
                "modul visi bukan hambatan utama pada laju pemilahan."))
     doc.add_heading("4.7 Uji Fungsional Webcam" if pb else "4.6 Uji Fungsional Webcam", level=2)
@@ -863,7 +915,8 @@ def build() -> Path:
         "Pipeline akuisisi–segmentasi–klasifikasi–kontrol berhasil diintegrasikan menjadi sistem pemilah sampah yang berjalan real-time pada CPU.",
         f"Model EXP-10 mencapai akurasi {pct(cm['accuracy'])} dan F1 macro {num(cm['macro_f1'])} pada test set; akurasi level bin {pct(bm['bin_accuracy_no_reject'])}.",
         f"Mekanisme voting dan ambang REJECT meningkatkan akurasi bin pada objek yang diterima menjadi {pct(bm['bin_accuracy_on_accepted'])}; "
-        f"keputusan level bin dengan TTA menaikkan cakupan menjadi {pct(D['td']['coverage_accepted'])} pada akurasi yang setara.",
+        f"keputusan level bin dengan TTA {D['td'].get('tta_views', 3)} tampilan menaikkan cakupan menjadi "
+        f"{pct(D['td']['coverage_accepted'])} dengan akurasi bin diterima {pct(D['td']['bin_accuracy_on_accepted'])}.",
         "Inverse kinematics analitik dengan trajektori kubik menghasilkan gerak pick-and-place yang halus dan selalu berada dalam ruang kerja; "
         "simulasi menampilkan gripper dua jari, jejak end-effector, dan grafik sudut sendi sebagai bukti kehalusan trajektori.",
     ])

@@ -131,6 +131,7 @@ class WasteClassifier:
         self.transform = get_transforms(MODEL_NAME, split="val", augment=False, image_size=self.image_size)
         self.threshold = float(cfg["classifier"]["confidence_threshold"])
         self.tta = bool(cfg["classifier"].get("tta", False))
+        self.tta_views = int(cfg["classifier"].get("tta_views", 3))
         # Kepala webcam opsional (eval/finetune_webcam.py): Linear(1024 -> 9 kelas + BUKAN_SAMPAH) di atas
         # fitur backbone EXP-10 yang beku. Checkpoint DL tetap tidak diubah.
         self.head: torch.nn.Linear | None = None
@@ -187,19 +188,29 @@ class WasteClassifier:
             p9 = torch.softmax(self.model.network.classifier[-1](f), dim=1).cpu().numpy()
         return p9, p_non
 
-    def tta_batch(self, img: Image.Image, crop_frac: float = 0.85) -> torch.Tensor:
-        """Test-time augmentation: [asli, flip horizontal, center-crop 85%] dalam satu batch."""
+    def tta_batch(self, img: Image.Image, crop_frac: float = 0.85, views: int | None = None) -> torch.Tensor:
+        """Test-time augmentation dalam satu batch.
+
+        3 view: [asli, flip horizontal, center-crop 85%].
+        4 view: + flip horizontal center-crop = TTA 4-view simetris proyek DL (src/evaluate_val.py).
+        """
+        views = self.tta_views if views is None else int(views)
+        if views not in (3, 4):
+            raise ValueError(f"tta_views harus 3 atau 4, bukan {views}")
         img = img.convert("RGB")
         w, h = img.size
         cw, ch = int(w * crop_frac), int(h * crop_frac)
         left, top = (w - cw) // 2, (h - ch) // 2
-        views = [img, img.transpose(Image.FLIP_LEFT_RIGHT), img.crop((left, top, left + cw, top + ch))]
-        return torch.cat([self.preprocess_pil(v) for v in views], 0)
+        center = img.crop((left, top, left + cw, top + ch))
+        imgs = [img, img.transpose(Image.FLIP_LEFT_RIGHT), center]
+        if views == 4:
+            imgs.append(center.transpose(Image.FLIP_LEFT_RIGHT))
+        return torch.cat([self.preprocess_pil(v) for v in imgs], 0)
 
-    def predict_probs_pil(self, img: Image.Image, tta: bool | None = None) -> np.ndarray:
+    def predict_probs_pil(self, img: Image.Image, tta: bool | None = None, views: int | None = None) -> np.ndarray:
         tta = self.tta if tta is None else tta
         if tta:
-            return self.predict_tensor(self.tta_batch(img)).mean(0)
+            return self.predict_tensor(self.tta_batch(img, views=views)).mean(0)
         return self.predict_tensor(self.preprocess_pil(img))[0]
 
     def predict_bgr(self, crop_bgr: np.ndarray, tta: bool | None = None) -> Prediction:

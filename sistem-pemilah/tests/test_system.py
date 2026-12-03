@@ -173,6 +173,18 @@ def test_classifier_tta():
     p1, p2 = clf.predict_bgr(img, tta=False), clf.predict_bgr(img, tta=True)
     for p in (p1, p2):
         assert p.probs.shape == (9,) and math.isclose(float(p.probs.sum()), 1.0, rel_tol=1e-4)
+    # 4-view = 3-view + flip center-crop (TTA simetris proyek DL)
+    from PIL import Image
+    pil = Image.fromarray(img[..., ::-1].copy())
+    b3, b4 = clf.tta_batch(pil, views=3), clf.tta_batch(pil, views=4)
+    assert b3.shape[0] == 3 and b4.shape[0] == 4
+    assert torch_allclose(b4[:3], b3) and torch_allclose(b4[3], b4[2].flip(-1))
+    with pytest.raises(ValueError):
+        clf.tta_batch(pil, views=5)
+
+
+def torch_allclose(a, b) -> bool:
+    return bool(np.allclose(a.numpy(), b.numpy(), atol=1e-6))
 
 
 def test_webcam_head_modes(tmp_path):

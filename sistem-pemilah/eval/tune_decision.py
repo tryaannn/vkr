@@ -199,10 +199,16 @@ def run_final_test(clf: WasteClassifier, cfg: dict) -> None:
     for t, p in zip(true_bin, pb):
         cmat[t, p] += 1
     old = json.loads((OUT / "test_metrics.json").read_text(encoding="utf-8"))["bin_metrics"]
+    pc = probs.argmax(1)
+    f1 = [2 * ((pc == c) & (y == c)).sum() / max(2 * ((pc == c) & (y == c)).sum() + ((pc == c) & (y != c)).sum()
+                                                 + ((pc != c) & (y == c)).sum(), 1) for c in range(probs.shape[1])]
     res = {
-        "note": "Aturan & ambang dikunci dari validation (val_decision.json); test hanya untuk konfirmasi, tanpa penyesuaian.",
+        "note": "Aturan & ambang dikunci dari validation (val_decision.json); test hanya untuk konfirmasi, tanpa penyesuaian. "
+                "Jumlah view TTA dipilih di validation (eval/model_ab.py).",
         "variant": fin["variant"], "threshold": fin["threshold"], "n_test": int(len(y)), "bins": bins,
-        "class_accuracy": float((probs.argmax(1) == y).mean()),
+        "tta_views": int(clf.tta_views) if fin["tta"] else 1,
+        "class_accuracy": float((pc == y).mean()),
+        "class_macro_f1": float(np.mean(f1)),
         "bin_accuracy_no_reject": float((pb == true_bin).mean()),
         "coverage_accepted": float(acc.mean()),
         "rejected_count": int((~acc).sum()),

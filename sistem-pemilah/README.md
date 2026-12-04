@@ -64,6 +64,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py app.py --head-mode full                  # A/B kepala webcam: off | objectness (default, filter bukan sampah) | full (juga ganti 9 kelas)
 & $py app.py --no-mask --pad-ratio 0.20        # crop longgar tanpa masking (objek bening)
 & $py report\build_report.py                   # draft laporan -> outputs\Laporan_VKR_KelompokART.docx
+& $py report\build_slides.py                   # slide presentasi (18) -> outputs\Presentasi_VKR_KelompokART.pptx
 ```
 
 Tombol aplikasi: `q` keluar, `b` kalibrasi ulang latar (kosongkan area dulu), `n` objek berikutnya (lepas kunci), `spasi` pemicu manual,

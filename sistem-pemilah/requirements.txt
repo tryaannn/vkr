@@ -9,3 +9,4 @@ pyyaml
 pillow
 python-docx
 pytest
+python-pptx>=1.0
